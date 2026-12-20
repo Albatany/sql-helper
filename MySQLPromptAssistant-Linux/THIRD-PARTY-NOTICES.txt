@@ -1,0 +1,33 @@
+MySQL Prompt Assistant uses the following components. All are under the MIT License, whose text follows the list.
+
+In the released application:
+  MySqlConnector 2.6.2                                        Copyright 2016-2026 Bradley Grainger
+  Microsoft.Extensions.Logging.Abstractions 8.0.2             Copyright (c) .NET Foundation and Contributors
+  Microsoft.Extensions.DependencyInjection.Abstractions 8.0.2 Copyright (c) .NET Foundation and Contributors
+  .NET 10 runtime                                             Copyright (c) .NET Foundation and Contributors
+    The runtime contains further components; their notices are in DOTNET-THIRD-PARTY-NOTICES.txt of the portable release
+    and in ThirdPartyNotices.txt of the .NET SDK.
+
+The GNU C library is used from the system and is not included. xUnit.net (Apache License 2.0) is used for tests only and is
+not included either. The mysql and mariadb clients are separate programs that are neither included nor modified.
+
+----------------------------------------------------------------------------------------------------------------------
+The MIT License (MIT)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

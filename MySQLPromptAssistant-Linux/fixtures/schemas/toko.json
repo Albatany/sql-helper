@@ -1,0 +1,19 @@
+{
+  "name": "toko",
+  "tables": {
+    "pelanggan": ["id_pelanggan int pk", "nama varchar", "kota varchar", "telepon varchar"],
+    "produk": ["id_produk int pk", "nama varchar", "harga decimal", "stok int"],
+    "pesanan": ["id_pesanan int pk", "id_pelanggan int", "tanggal date", "status varchar", "total decimal"],
+    "detail_pesanan": ["id_pesanan int pk", "id_produk int pk", "jumlah int", "harga_satuan decimal"],
+    "gudang": ["id_gudang int pk", "nama_gudang varchar"],
+    "pengiriman": ["id_pengiriman int pk", "gudang_asal int", "gudang_tujuan int", "biaya decimal"],
+    "catatan": ["id_catatan int pk", "key varchar", "isi text"]
+  },
+  "foreignKeys": [
+    "fk_pesanan_pelanggan: pesanan(id_pelanggan) -> pelanggan(id_pelanggan)",
+    "fk_detail_pesanan: detail_pesanan(id_pesanan) -> pesanan(id_pesanan)",
+    "fk_detail_produk: detail_pesanan(id_produk) -> produk(id_produk)",
+    "fk_asal: pengiriman(gudang_asal) -> gudang(id_gudang)",
+    "fk_tujuan: pengiriman(gudang_tujuan) -> gudang(id_gudang)"
+  ]
+}

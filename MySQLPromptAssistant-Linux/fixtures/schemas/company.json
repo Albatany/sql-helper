@@ -1,0 +1,8 @@
+{
+  "name": "company",
+  "tables": {
+    "departments": ["id int pk", "department_name varchar"],
+    "employees": ["id int pk", "name varchar", "department_id int", "salary decimal", "hire_date date", "city varchar"]
+  },
+  "foreignKeys": ["fk_emp_dept: employees(department_id) -> departments(id)"]
+}

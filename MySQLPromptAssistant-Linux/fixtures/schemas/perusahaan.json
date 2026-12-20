@@ -1,0 +1,8 @@
+{
+  "name": "perusahaan",
+  "tables": {
+    "bagian": ["kode_bagian int pk", "nama_bagian varchar unique notnull"],
+    "pegawai": ["id_pegawai int pk", "nama_pegawai varchar notnull", "kode_bagian int", "gaji decimal notnull", "kota varchar", "email varchar", "tanggal_masuk date"]
+  },
+  "foreignKeys": ["fk_pegawai_bagian: pegawai(kode_bagian) -> bagian(kode_bagian)"]
+}

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>mysql-assistant</AssemblyName>
+    <RootNamespace>MySQLPromptAssistant.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MySQLPromptAssistant.Core/MySQLPromptAssistant.Core.csproj" />
+    <ProjectReference Include="../MySQLPromptAssistant.Database/MySQLPromptAssistant.Database.csproj" />
+    <ProjectReference Include="../MySQLPromptAssistant.LinuxTerminal/MySQLPromptAssistant.LinuxTerminal.csproj" />
+  </ItemGroup>
+  <!-- Compile the native PTY helper with the app so the two can never be out of step. -->
+  <PropertyGroup>
+    <PtyHostBinary>$(MSBuildProjectDirectory)/obj/mysql-pty-host</PtyHostBinary>
+  </PropertyGroup>
+  <Target Name="BuildPtyHost" BeforeTargets="AssignTargetPaths" Inputs="../../native/pty-host/pty-host.c;../../native/pty-host/Makefile" Outputs="$(PtyHostBinary)">
+    <Exec Command="make -C &quot;$(MSBuildProjectDirectory)/../../native/pty-host&quot; OUT=&quot;$(PtyHostBinary)&quot;" />
+  </Target>
+  <ItemGroup>
+    <None Include="$(PtyHostBinary)" Link="mysql-pty-host" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>
