@@ -1,11 +1,12 @@
 using System.Text;
 
-namespace MySQLPromptAssistant.LinuxTerminal.TerminalInput;
+namespace MySQLPromptAssistant.PromptUi;
 
 public enum EditorResult { Editing, Submitted, Cancelled }
 
 /// <summary>The assistant's own one-line input. Deliberately small: typing, Backspace, Ctrl+U, Enter and Escape.</summary>
-public sealed class LineEditor(string prompt)
+/// <param name="masked">For secrets: shows asterisks instead of the text.</param>
+public sealed class LineEditor(string prompt, bool masked = false)
 {
     private const int MaxLength = 2000;
     private enum Escape { None, Started, Sequence }
@@ -15,6 +16,7 @@ public sealed class LineEditor(string prompt)
     private Escape _escape;
 
     public string Text => _text.ToString();
+    public bool Masked => masked;
 
     /// <summary>An Escape byte arrived and nothing has followed it yet; if nothing does, it was the Escape key.</summary>
     public bool EscapePending => _escape == Escape.Started;
@@ -70,7 +72,7 @@ public sealed class LineEditor(string prompt)
     public string Render(int columns)
     {
         int room = Math.Max(1, columns - prompt.Length - 1);
-        var text = Text;
+        var text = masked ? new string('*', _text.Length) : Text;
         return "\r\e[K" + prompt + (text.Length <= room ? text : "<" + text[^(room - 1)..]);
     }
 }

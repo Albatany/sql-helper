@@ -1,1 +1,8 @@
-<Project Sdk="Microsoft.NET.Sdk" />
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <LinuxOnly>true</LinuxOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MySQLPromptAssistant.PromptUi/MySQLPromptAssistant.PromptUi.csproj" />
+  </ItemGroup>
+</Project>

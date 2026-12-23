@@ -1,0 +1,16 @@
+{
+  "name": "sekolah",
+  "tables": {
+    "siswa": ["id_siswa int pk", "nama_siswa varchar", "id_kelas int", "jenis_kelamin enum('L','P')", "tanggal_lahir date", "alamat varchar"],
+    "kelas": ["id_kelas int pk", "nama_kelas varchar", "id_guru int"],
+    "guru": ["id_guru int pk", "nama_guru varchar", "tanggal_masuk date", "gaji decimal"],
+    "mapel": ["id_mapel int pk", "nama_mapel varchar"],
+    "nilai": ["id_nilai int pk", "id_siswa int", "id_mapel int", "skor int", "tanggal_ujian date"]
+  },
+  "foreignKeys": [
+    "fk1: siswa(id_kelas) -> kelas(id_kelas)",
+    "fk2: kelas(id_guru) -> guru(id_guru)",
+    "fk3: nilai(id_siswa) -> siswa(id_siswa)",
+    "fk4: nilai(id_mapel) -> mapel(id_mapel)"
+  ]
+}

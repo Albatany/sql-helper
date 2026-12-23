@@ -6,10 +6,11 @@
 |---|---|
 | System | Debian 12 or later, x64. The helper needs glibc 2.34; Debian 12 has 2.36. Tested on Debian 13 only. |
 | Client | `mysql` (MySQL 8 or later) or `mariadb`. On Debian: `sudo apt install default-mysql-client`, or MySQL's own packages. |
-| Libraries | `libstdc++6`, and OpenSSL 3 (`libssl3`) for TLS and MySQL 8 logins. Both normally come with the client. |
+| Libraries | `libstdc++6`, and OpenSSL 3 (`libssl3`) for TLS, MySQL 8 logins and the AI services. Both normally come with the client. |
 | Server account | Must be able to see the tables it asks about. `SELECT` on them is enough. |
+| Only for the AI modes | An API key and the internet (with the package `ca-certificates`), or [Ollama](https://ollama.com/download) with one model. |
 
-.NET does not have to be installed. The application never uses the network except for the MySQL connection you configure.
+.NET does not have to be installed. In the default mode the application uses the network only for the MySQL connection you configure.
 
 ## Portable ZIP
 
@@ -17,7 +18,7 @@
 unzip MySQLPromptAssistant-Linux-Debian-portable.zip
 cd mysql-prompt-assistant
 sha256sum -c SHA256SUMS.txt
-./mysql-assistant launch --db-host 127.0.0.1 --db-user myuser --db-name perusahaan
+./mysql-assistant launch --db-user myuser --db-name toko
 ```
 
 The release is a small bundle, not one static binary: `mysql-assistant` (with .NET inside) and `mysql-pty-host` (the terminal
@@ -26,6 +27,15 @@ if you created it, `~/.config/mysql-prompt-assistant/`.
 
 **USB drives.** Many are mounted without execute permission, or use a file system that cannot store it. Copy the folder to your
 home directory and run `chmod +x mysql-assistant mysql-pty-host`. The computer still needs the MySQL client.
+
+## Optional: a model on your own computer
+
+Install Ollama from https://ollama.com/download, download one model, and type `:mode ollama` on the assistant's `~>` line.
+`qwen2.5-coder:3b` is a 1.9 GB download and is made for code. On a computer without a graphics card, answers can take a while.
+
+```bash
+ollama pull qwen2.5-coder:3b
+```
 
 ## Build from source
 

@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using MySQLPromptAssistant.Core.ErrorAssistance;
 using MySQLPromptAssistant.Core.QueryContext;
 using MySQLPromptAssistant.Core.SchemaModels;
@@ -86,6 +87,7 @@ public class EngineTests
     public void ValidatorRejectsWhatTheSchemaDoesNotSupport()
     {
         static ColumnRef C(string t, string c) => new(t, c);
+        static ComparisonExpression Than(ColumnRef c, ComparisonOperator op, decimal n) => new(c, op, new NumberLiteral(n));
         static SelectItem[] I(params Expression[] e) => [.. e.Select(x => new SelectItem(x))];
         var join = new JoinClause(JoinType.Inner, new("bagian"), [(C("pegawai", "id_pegawai"), C("bagian", "kode_bagian"))]);
         var gaji = C("pegawai", "gaji");
@@ -100,9 +102,36 @@ public class EngineTests
             (new(I(gaji, new AggregateExpression(AggregateFunction.Count, new Star())), new("pegawai"), []), DiagnosticCode.InvalidGrouping),
             (new(I(gaji), new("pegawai"), [], Limit: new(0)), DiagnosticCode.InvalidValue),
             (new(I(gaji), new("pegawai"), [], OrderBy: [new(C("pegawai", "kota"), false)], Distinct: true), DiagnosticCode.InvalidGrouping),
+            (new([new(C("pegawai", "kota")), new(new Star("bagian"))], new("pegawai"), [new(JoinType.Inner, new("bagian"), RelationshipResolver.OnClause(Perusahaan.ForeignKeys[0], "bagian"))], OrderBy: [new(gaji, false)], Distinct: true), DiagnosticCode.InvalidGrouping),
+            (new(I(gaji), new("pegawai"), [], new LogicalExpression(LogicalOperator.And, [Than(gaji, ComparisonOperator.Greater, 5), Than(gaji, ComparisonOperator.Less, 5)])), DiagnosticCode.Ambiguous),
+            (new(I(new Star()), new("bagian"), [], new ExistsExpression(Perusahaan.ForeignKeys[0], false, new NullCheckExpression(C("bagian", "nama_bagian"), false))), DiagnosticCode.NoRelationship),
+            (new(I(new AggregateExpression(AggregateFunction.Count, new Star()), new RelatedAggregate(new AggregateExpression(AggregateFunction.Max, gaji), Perusahaan.ForeignKeys[0])), new("bagian"), []), DiagnosticCode.InvalidGrouping),
         };
         foreach (var (query, code) in bad)
             Assert.Equal(code, Assert.Throws<RequestException>(() => QueryValidator.Validate(query, Perusahaan)).Code);
+
+        // Subqueries with joins, on a schema where one is possible.
+        var shop = Fixtures.Schema("shop");
+        ForeignKey Key(string table, string referenced) => shop.ForeignKeys.Single(k => k.Table == table && k.ReferencedTable == referenced);
+        JoinClause To(ForeignKey key, string table) => new(JoinType.Inner, new(table), RelationshipResolver.OnClause(key, table));
+        SelectQuery Customers(Condition where) => new(I(new Star()), new("customers"), [], where);
+        var orders = Key("orders", "customers");
+        var paid = new ComparisonExpression(C("orders", "status"), ComparisonOperator.Equal, new StringLiteral("paid"));
+        var count = new AggregateExpression(AggregateFunction.Count, new Star("orders"));
+        var badShop = new (SelectQuery Query, DiagnosticCode Code)[]
+        {
+            // rows without orders that have a paid order
+            (Customers(new LogicalExpression(LogicalOperator.And, [new ExistsExpression(orders, true), new ExistsExpression(orders, false, paid)])), DiagnosticCode.Ambiguous),
+            // customers again inside the subquery: its name would hide the customer of the row
+            (Customers(new ExistsExpression(orders, false, null, [To(orders, "customers")])), DiagnosticCode.NoRelationship),
+            // a table that is not joined
+            (Customers(new ExistsExpression(orders, false, new NullCheckExpression(C("products", "name"), false))), DiagnosticCode.NoRelationship),
+            // an order with three items would count three times
+            (Customers(new ComparisonExpression(new RelatedAggregate(count, orders, [To(Key("order_items", "orders"), "order_items")]), ComparisonOperator.Greater, new NumberLiteral(1))), DiagnosticCode.NoRelationship),
+        };
+        foreach (var (query, code) in badShop)
+            Assert.Equal(code, Assert.Throws<RequestException>(() => QueryValidator.Validate(query, shop)).Code);
+        QueryValidator.Validate(Customers(new ExistsExpression(orders, false, paid, [To(Key("order_items", "orders"), "order_items")])), shop);
     }
 
     // ---- session ----
@@ -124,9 +153,31 @@ public class EngineTests
         var session = Fixtures.Session("perusahaan");
         session.Interpret("tampilkan semua pegawai");
         session.Interpret("batasi 10 data");
-        Assert.Equal("SELECT * FROM pegawai;", Sql(session.Undo()));
-        Assert.Equal(DiagnosticCode.NoContext, session.Undo().Code);
-        Assert.Equal("SELECT * FROM pegawai;", SqlSerializer.ToSingleLine(session.Last!));
+        Assert.Equal("SELECT * FROM pegawai;", session.Undo()!.Sql.SingleLine);
+        Assert.Null(session.Undo());
+        Assert.Equal("SELECT * FROM pegawai;", session.Current!.SingleLine);
+    }
+
+    [Fact]
+    public void SqlFromAnAiModelJoinsTheHistory()
+    {
+        var session = Fixtures.Session("perusahaan");
+        session.Interpret("tampilkan semua pegawai");
+        var sql = SqlGuard.Check("SELECT kota FROM pegawai", Perusahaan);
+        session.Remember(new(sql, null, "Kota pegawai."));
+        Assert.Equal(sql, session.Current);
+
+        // It has no parts that a follow-up could change, and the query before it must not be changed by mistake.
+        Assert.Equal(DiagnosticCode.StaleContext, session.Interpret("batasi 10 data").Code);
+        Assert.Equal("SELECT * FROM bagian;", Sql(session.Interpret("tampilkan semua bagian")));
+        Assert.Equal(sql, session.Interpret("batalkan perubahan terakhir").Sql);
+        Assert.Contains("FROM pegawai;", ErrorAssistant.Explain("ERROR 1064 (42000): x", session, Fixtures.Vocabulary));
+
+        session.MarkEdited();
+        Assert.Null(session.Current);
+        session.Hear("show me the cities");
+        Assert.Equal(Language.English, session.Language);
+        session.Hear("tampilkan pegawai bernama O'Brien"); // not a sentence the grammar accepts, but a model may
     }
 
     [Fact]
@@ -169,9 +220,32 @@ public class EngineTests
     {
         var session = Fixtures.Session("perusahaan");
         var query = session.Interpret("tampilkan nama pegawai dan nama bagian yang gajinya di atas 5 juta urutkan berdasarkan gaji tertinggi batasi 3 data").Query!;
-        var text = QueryExplainer.Explain(query);
+        var text = QueryExplainer.Explain(query, Language.Indonesian);
         foreach (var part in new[] { "pegawai.nama_pegawai", "bagian", "kode_bagian", "5000000", "gaji (besar ke kecil)", "3 baris" })
             Assert.Contains(part, text);
+    }
+
+    /// <summary>A follow-up starts from the query that was shown, so every kind of query must survive the way there and back.</summary>
+    [Fact]
+    public void AFollowUpChangesNothingElse()
+    {
+        static string WithoutLimit(string sql) => Regex.Replace(sql, @"( LIMIT \d+)?;$", "");
+        var wrong = new List<string>();
+        int followed = 0;
+        foreach (var c in Fixtures.Cases().Where(c => c.Sql is not null))
+        {
+            var session = Fixtures.Session(c.Schema);
+            foreach (var request in c.After ?? [])
+                session.Interpret(request);
+            var before = Sql(session.Interpret(c.Text))!;
+            if (Sql(session.Interpret("limit 7")) is not { } after)
+                continue; // a single total cannot be limited
+            followed++;
+            if (after != WithoutLimit(before) + " LIMIT 7;")
+                wrong.Add($"{c.Text}\n  {before}\n  {after}");
+        }
+        Assert.True(wrong.Count == 0, $"{wrong.Count} of {followed}:\n{string.Join('\n', wrong)}");
+        Assert.True(followed > 600, $"{followed}");
     }
 
     // ---- error assistance ----
@@ -214,7 +288,7 @@ public class EngineTests
             var result = session.Interpret(text);
             if (result.Query is null)
             {
-                Assert.False(string.IsNullOrEmpty(result.Message), text);
+                Assert.False(string.IsNullOrEmpty(result.Message?.Id) || string.IsNullOrEmpty(result.Message?.En), text);
                 continue;
             }
             produced++;
@@ -223,5 +297,37 @@ public class EngineTests
             QueryValidator.Validate(result.Query, Perusahaan);
         }
         Assert.True(produced > 100, $"only {produced} queries");
+    }
+
+    /// <summary>A name typed without quotes stays what it was, also "gede", "Max" and "Ada". A changed one would silently find other rows.</summary>
+    [Fact]
+    public void A_name_reaches_the_sql_as_it_was_typed()
+    {
+        var lines = Fixtures.Read("names.txt").Split('\n').Skip(1).Where(l => l != "").Select(l => l.Split(", ")).ToArray();
+        (string Schema, string Text, string Sql)[] aboutCities = [("perusahaan", "pegawai yang kotanya", "SELECT * FROM pegawai WHERE kota"), ("company", "employees whose city is", "SELECT * FROM employees WHERE city")];
+        (string Schema, string Text, string Sql)[] aboutPeople = [("perusahaan", "pegawai bernama", "SELECT * FROM pegawai WHERE nama_pegawai"), ("company", "employees named", "SELECT * FROM employees WHERE name")];
+        var wrong = new List<string>();
+        for (int line = 0; line < lines.Length; line++)
+        {
+            foreach (var (schema, text, sql) in line == 0 ? aboutCities : aboutPeople)
+            foreach (var name in lines[line].SelectMany(n => new[] { n, char.ToUpperInvariant(n[0]) + n[1..] }))
+            {
+                var result = Fixtures.Session(schema).Interpret($"{text} {name}");
+                if (Sql(result) != $"{sql} = '{name}';")
+                    wrong.Add($"{text} {name}: {Sql(result) ?? result.Message?.En}");
+            }
+        }
+        Assert.Equal([], wrong);
+    }
+
+    [Theory]
+    [InlineData("toko", "pesanan per bulan", "SELECT DATE_FORMAT(tanggal, '%Y-%m') AS bulan, COUNT(*) FROM pesanan GROUP BY DATE_FORMAT(tanggal, '%Y-%m');")]
+    [InlineData("toko", "pesanan per status", "SELECT status, COUNT(*) FROM pesanan GROUP BY status;")]
+    public void The_example_in_a_grouping_message_can_be_typed(string schema, string text, string sql)
+    {
+        var refused = Fixtures.Session(schema).Interpret(text);
+        Assert.Equal(DiagnosticCode.InvalidGrouping, refused.Code);
+        var example = Fixtures.Session(schema).Interpret(refused.Message!.Value.Id.Split('\'')[1]);
+        Assert.Equal(sql, SqlSerializer.ToSingleLine(example.Query!));
     }
 }

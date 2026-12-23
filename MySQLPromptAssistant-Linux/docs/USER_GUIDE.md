@@ -2,60 +2,146 @@
 
 ## The basics
 
-1. Start: `./mysql-assistant launch --db-host 127.0.0.1 --db-user myuser --db-name perusahaan`
-2. At an empty `mysql>` prompt press **Ctrl+G**.
-3. Write a request and press Enter. You see the SQL over several lines, and then on one line at the `mysql>` prompt.
+1. Start: `./mysql-assistant launch --db-user myuser --db-name toko`
+2. At an empty `mysql>` prompt press **Ctrl+G**. The line `nlp ~> ` opens below it.
+3. Write a request in Indonesian or English and press Enter. You see the SQL over several lines, and then on one line at the `mysql>` prompt.
 4. Change it if you like. **Press Enter to run it**, or Ctrl+C to throw it away.
 
+```text
+mysql>                                                                <- press Ctrl+G here
+nlp ~> 3 produk termahal yang stoknya di bawah 20
+SELECT *
+FROM produk
+WHERE stok < 20
+ORDER BY harga DESC
+LIMIT 3;
+mysql> SELECT * FROM produk WHERE stok < 20 ORDER BY harga DESC LIMIT 3;█   <- edit it, or press Enter
+```
+
 Esc goes back to `mysql` without changing anything. The SQL is inserted on one line because the client treats a line break as Enter.
-Enter is ignored for 0.3 seconds after the SQL appears, so a double tap cannot run it.
+Enter is ignored for 0.3 seconds after the SQL appears, or for 1 second after an answer from an AI model, so a double tap cannot run it.
 
-## What you can ask
+The assistant answers in the language of the request. What it says before the first request follows the language of the system.
 
-Examples use `pegawai (id_pegawai, nama_pegawai, kode_bagian, gaji, kota, email, tanggal_masuk)` and `bagian (kode_bagian, nama_bagian)`.
+## Modes
+
+The mode decides who writes the SQL. Its name is part of the assistant's prompt: `nlp ~> `, `gemini ~> `.
+
+| Mode | Who writes the SQL | Needs |
+|---|---|---|
+| `nlp` (default) | a grammar inside the program; the same sentence always gives the same SQL | nothing |
+| `openai`, `gemini`, `claude` | an AI model of that provider | an API key and the internet |
+| `custom` | any service with the OpenAI chat format | its address in the configuration file |
+| `ollama` | an AI model on this computer | [Ollama](https://ollama.com/download) and a model |
+
+`:mode` shows them all, `:mode gemini` changes the mode, and `:mode gemini MODEL` also chooses the model. `--mode ollama` starts in that mode.
+The mode lasts until you change it or close the program. If something is missing, the mode stays as it was and the message says what to do.
+
+### With an API key
+
+| Mode | Variable | Default model |
+|---|---|---|
+| `openai` | `OPENAI_API_KEY` | `gpt-6.3-astra` |
+| `gemini` | `GEMINI_API_KEY` | `gemini-flash-latest` |
+| `claude` | `ANTHROPIC_API_KEY` | `claude-opus-5-6` |
+| `custom` | `MPA_API_KEY` | none, name one |
+
+The program reads the variable when you choose the mode. If it is empty, you are asked for the key and see stars while you type.
+A key stays in memory until the program ends. It is never written to a file, never shown, and sent only to the address of its own provider.
+There is no option for it on the command line, because other users of the computer could read it there.
+
+- The provider bills you for each request. The whole table structure goes along every time, so a database with hundreds of tables costs more.
+- `claude-opus-5-6` is only available to accounts that let Anthropic keep data for 30 days. Under zero data retention, use `:model claude-opus-5-5`.
+- `:model` lists the models your key can use.
+
+### With Ollama
+
+```bash
+ollama pull qwen2.5-coder:3b
+```
+
+Then type `:mode ollama`. If Ollama has exactly one model, it is used; otherwise name it, for example `:mode ollama llama3.2`.
+The first answer can take long because the model has to be loaded. Press Esc to stop waiting.
+No local model has been measured with this program yet, so read its SQL with extra care.
+
+The program looks for Ollama at `127.0.0.1:11434`, or at the address in `OLLAMA_HOST`.
+Ollama also offers models whose name ends in `cloud`. These run on the servers of ollama.com, and the program says so when you choose one.
+
+### Another service
+
+Put its address in the [configuration file](#configuration-file) as `customUrl`, for example `https://openrouter.ai/api/v1`, and choose a model
+with `:mode custom MODEL`. The address must start with `https://`; plain `http://` is accepted only for this computer.
+
+### What is checked before AI SQL is typed
+
+An answer is typed only if it is one `SELECT` (or `WITH ... SELECT`) that uses existing tables and columns of the loaded database, and only functions
+from a list of harmless ones. Everything else is refused: writing or locking statements, `INTO OUTFILE`, `SLEEP`, `LOAD_FILE`, variables,
+other databases, stored functions, and anything longer than 4,000 characters. After a refusal the model gets one more try, and then you get the reason.
+
+**The check cannot tell whether the model understood you.** Read the SQL before you press Enter.
+
+## What you can ask in the nlp mode
+
+The examples use `produk (id_produk, nama, harga, stok, stok_minimum, ...)`, `pelanggan (id_pelanggan, nama, kota, telepon, ...)` and
+`pesanan (id_pesanan, id_pelanggan, tanggal, total, status, ...)`. English requests work on Indonesian table names and the other way round.
 
 | Request | SQL |
 |---|---|
-| tampilkan semua data pegawai | `SELECT * FROM pegawai;` |
-| tampilkan nama, gaji, dan kota pegawai | `SELECT nama_pegawai, gaji, kota FROM pegawai;` |
-| tampilkan kota unik dari pegawai | `SELECT DISTINCT kota FROM pegawai;` |
-| tampilkan pegawai dengan gaji minimal 5 juta | `... WHERE gaji >= 5000000;` |
-| ... yang kotanya 'Jakarta' atau 'Bandung' dan gajinya di atas 5 juta | `... WHERE (kota = 'Jakarta' OR kota = 'Bandung') AND gaji > 5000000;` |
-| ... yang namanya diawali dengan 'A' | `... WHERE nama_pegawai LIKE 'A%';` |
-| ... dengan gaji antara 3 juta dan 5 juta | `... WHERE gaji BETWEEN 3000000 AND 5000000;` |
-| ... yang kotanya salah satu dari 'Jakarta', 'Bandung' | `... WHERE kota IN ('Jakarta', 'Bandung');` |
-| ... yang kode bagiannya kosong | `... WHERE kode_bagian IS NULL;` |
-| hitung jumlah pegawai | `SELECT COUNT(*) FROM pegawai;` |
-| tampilkan rata-rata gaji per kota yang rata-rata gajinya di atas 5 juta | `... GROUP BY kota HAVING AVG(gaji) > 5000000;` |
-| tampilkan 5 pegawai dengan gaji tertinggi | `... ORDER BY gaji DESC LIMIT 5;` |
-| tampilkan nama pegawai beserta nama bagiannya | `... INNER JOIN bagian ON pegawai.kode_bagian = bagian.kode_bagian;` |
-| ... termasuk pegawai yang tidak punya bagian | `... LEFT JOIN bagian ON ...;` |
-| ... termasuk bagian yang belum punya pegawai | `... RIGHT JOIN bagian ON ...;` |
+| nama, harga, dan stok produk<br>*name, price and stock of products* | `SELECT nama, harga, stok FROM produk;` |
+| kota unik dari pelanggan<br>*unique cities of customers* | `SELECT DISTINCT kota FROM pelanggan;` |
+| pelanggan yang kotanya Jakarta atau Bandung<br>*customers whose city is Jakarta or Bandung* | `... WHERE kota = 'Jakarta' OR kota = 'Bandung';` |
+| produk yang namanya mengandung 'kopi'<br>*products whose name contains 'kopi'* | `... WHERE nama LIKE '%kopi%';` |
+| produk dengan harga antara 10 ribu dan 50 ribu<br>*products priced between 10 and 50 thousand* | `... WHERE harga BETWEEN 10000 AND 50000;` |
+| pelanggan yang teleponnya kosong<br>*customers without a phone number* | `... WHERE telepon IS NULL;` |
+| pesanan 7 hari terakhir<br>*orders in the last 7 days* | `... WHERE tanggal >= '2026-12-16';` |
+| produk yang stoknya di bawah stok minimum<br>*products whose stock is below the minimum stock* | `... WHERE stok < stok_minimum;` |
+| produk yang harganya di atas rata-rata<br>*products priced above average* | `... WHERE harga > (SELECT AVG(harga) FROM produk);` |
+| harga tertinggi dan terendah<br>*highest and lowest price* | `SELECT MAX(harga), MIN(harga) FROM produk;` |
+| 5 produk termahal<br>*the 5 most expensive products* | `... ORDER BY harga DESC LIMIT 5;` |
+| jumlah pesanan per status<br>*number of orders per status* | `SELECT status, COUNT(*) FROM pesanan GROUP BY status;` |
+| total pesanan per bulan<br>*total orders per month* | `SELECT DATE_FORMAT(tanggal, '%Y-%m') AS bulan, SUM(total) ... GROUP BY ...;` |
+| kota yang pelanggannya lebih dari 1<br>*cities with more than 1 customer* | `... GROUP BY kota HAVING COUNT(*) > 1;` |
+| nama pelanggan beserta tanggal pesanannya<br>*customer names with their order dates* | `... FROM pelanggan INNER JOIN pesanan ON ...;` |
+| pelanggan yang belum pernah pesan<br>*customers who never ordered* | `... WHERE NOT EXISTS (SELECT 1 FROM pesanan WHERE ...);` |
+| pelanggan yang punya lebih dari 2 pesanan<br>*customers with more than 2 orders* | `... WHERE (SELECT COUNT(*) FROM pesanan WHERE ...) > 2;` |
 
 **Names.** Use spaces instead of underscores, add `-nya`, or use common synonyms (`karyawan`, `upah`, `salary`). If a name exists in
-several tables, write it in full: `bagian.kode_bagian`. Names between backticks are taken literally.
+several tables, write it in full: `pelanggan.nama`. Names between backticks are taken literally.
 
-**Values.** Put text between quotes: `'Budi Santoso'`. Dates are written `2024-01-31`.
+**Values.** Text between quotes is always safe: `'Budi Santoso'`. After a column, a plain word works too: `yang kotanya Jakarta`. Without a column
+(`pelanggan di Jakarta`) the assistant asks which one you mean, because it never reads the rows of a table.
 
-**Numbers.** `5.000.000`, `5 juta`, `2,5 juta`, `1 juta 500 ribu`, `750rb` and `Rp 5.000` all work. Dots in groups of three separate
-thousands; any other dot is a decimal point. A comma separates values, except directly before `ribu`, `juta`, `miliar` or `triliun`.
+**Numbers.** `5.000.000`, `5 juta`, `2,5 juta`, `1 juta 500 ribu`, `750rb`, `Rp 5.000`, `5k` and `2.5 million` all work. Dots in groups of three
+separate thousands; any other dot is a decimal point.
+
+**Dates.** `2024-01-31`, `17 Agustus 2020`, `August 17, 2020`, `kemarin`, `minggu ini`, `bulan lalu`, `last year`, `7 hari terakhir`.
+The dates in the SQL are worked out from the clock of this computer.
 
 **Joins** are made only from foreign keys declared in the database.
 
-**Notes.** A line starting with `Catatan:` tells you how an unclear word was read, for example `jumlah` as `SUM`. Check it before Enter.
+**Spelling.** An unknown word that is one typing slip away from a known one is usually corrected, and a note says so. Values are never corrected.
+
+**Notes.** A line starting with `Catatan:` or `Note:` tells you how an unclear word was read, for example `total pesanan` as `SUM(total)`. Check it before Enter.
 
 ## Continuing a query
 
-`tambahkan kondisi kode bagian lebih dari 2` · `atau gajinya di atas 9 juta` · `tambahkan nama bagian` · `urutkan berdasarkan gaji tertinggi` ·
-`batasi 10 data` · `ubah batas menjadi 3` · `hapus pengurutan` · `hapus kondisi kota` · `hapus kolom gaji` · `ganti kondisi menjadi gaji minimal 5 juta` ·
-`kembali ke query sebelumnya`
+In every mode the next request can build on the last query:
+
+`yang stoknya di bawah 20` · `with stock below 20` · `only the name and price` · `tambahkan kondisi harga minimal 5 juta` · `tambahkan nama bagian` ·
+`urutkan dari gaji tertinggi` · `sort by highest salary` · `batasi 10 data` · `limit to 10` · `ubah batas menjadi 3` · `hapus pengurutan` ·
+`remove the salary column` · `ganti kondisi menjadi gaji di atas 9 juta` · `kembali ke query sebelumnya` · `go back to the previous query`
 
 If you edited the inserted SQL by hand, the assistant no longer knows what it says and asks for a new, complete request.
 
 ## Commands
 
+Commands are typed on the `~>` line, so they never reach `mysql`.
+
 | | |
 |---|---|
+| `:mode` | show all modes and the current one |
+| `:mode NAME`, `:mode NAME MODEL` | change the mode, and the model with it |
+| `:model`, `:model NAME` | show the available models, or change the model |
 | `:schema` | show tables and columns |
 | `:schema refresh` | read the structure again, after `ALTER TABLE` for example |
 | `:schema NAME` | use another database's structure. This does not change the database in `mysql`; run `USE name;` there too |
@@ -64,10 +150,20 @@ If you edited the inserted SQL by hand, the assistant no longer knows what it sa
 | `:error` | explain the last error from `mysql` |
 | `:help`, `:quit-assistant` | help; back to `mysql` |
 
-## Not supported in this version
+## Not supported
 
-`INSERT`, `UPDATE`, `DELETE`, `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, transactions, subqueries, `UNION`, window functions, stored
-procedures, self-joins, joins without a foreign key, comparing two columns, and "rows without a match" (`bagian yang tidak punya pegawai`).
+In every mode: anything that changes data or structure (`INSERT`, `UPDATE`, `DELETE`, `CREATE`, `ALTER`, `DROP`, `TRUNCATE`), transactions and stored procedures.
+
+In the `nlp` mode also:
+
+- the latest or highest row of each group (`pesanan terakhir tiap pelanggan`, `highest paid employee in each department`)
+- the second or third in a ranking (`gaji tertinggi kedua`), and ranges such as "rows 11 to 20"
+- words for sales figures without a number to sort by (`produk terlaris`, `best selling products`)
+- percentages, differences, `UNION`, window functions, joining a table to itself, and joins without a foreign key
+- calculating over a query that has a limit
+- grouping by week
+
+These are refused with a message. An AI mode can handle most of them.
 
 ## Options
 
@@ -75,6 +171,7 @@ procedures, self-joins, joins without a foreign key, comparing two columns, and 
 
 | Option | Default |
 |---|---|
+| `--mode MODE` | `nlp` |
 | `--mysql-path PATH` | `mysql`, then `mariadb`, from `PATH` |
 | `--db-host`, `--db-port` | `127.0.0.1`, `3306` |
 | `--db-socket PATH` | none; replaces host and port |
@@ -93,19 +190,32 @@ Optional, read-only for the application: `~/.config/mysql-prompt-assistant/confi
 
 ```json
 {
-  "host": "127.0.0.1",
   "user": "myuser",
-  "database": "perusahaan",
+  "database": "toko",
+  "language": "id",
+  "mode": "ollama",
+  "models": { "ollama": "qwen2.5-coder:3b", "gemini": "gemini-flash-latest" },
+  "customUrl": "https://openrouter.ai/api/v1",
   "shortcut": "ctrl-t",
   "promptPatterns": ["\\w+@\\w+> "],
-  "synonyms": { "kuli": "pegawai" }
+  "synonyms": { "barang": "produk" }
 }
 ```
 
-Other names: `port`, `socket`, `mysqlPath`, `tlsMode`, `tlsCa`. Any unknown name is an error, so a password cannot be stored here by accident.
+`language` is `id` or `en`. Other names: `host`, `port`, `socket`, `mysqlPath`, `tlsMode`, `tlsCa`. Any unknown name is an error, so a password
+or an API key cannot be stored here by accident.
 
 ## Privacy
 
-Passwords are asked for on screen and kept in memory only. Requests, queries and errors are never written to a file by the assistant.
-(`mysql` itself keeps its usual history in `~/.mysql_history`.) The only queries the assistant runs are four `SELECT`s on
+| Mode | What is sent | To |
+|---|---|---|
+| `nlp` | nothing | nobody |
+| `ollama` | request, structure, last SQL | Ollama on your computer, or ollama.com for a `cloud` model |
+| `openai`, `gemini`, `claude`, `custom` | request, structure, last SQL | the provider you chose |
+
+The structure is the name of the database, its tables, columns, types, keys and foreign keys, including the values of `ENUM` columns.
+**Rows, results and passwords are never sent.** Values that you write in a request are part of the request, and so are those in the last SQL.
+
+Passwords and keys are kept in memory only. Requests, queries and errors are never written to a file by the assistant.
+(`mysql` itself keeps its usual history in `~/.mysql_history`.) The only queries the assistant runs are `SELECT`s on
 `INFORMATION_SCHEMA`. It never reads table rows.

@@ -24,8 +24,11 @@ public sealed class AppSession : IDisposable
     public int ExitCode { get; private set; } = -1;
     public int HelperId => _pty.HelperId;
 
-    public AppSession(string program, IEnumerable<string> arguments, ushort columns = 200, Dictionary<string, string>? environment = null)
+    /// <param name="config">The user's config.json. The language is fixed, so the tests do not depend on the locale.</param>
+    public AppSession(string program, IEnumerable<string> arguments, ushort columns = 200, Dictionary<string, string>? environment = null,
+        string config = """{ "language": "id" }""")
     {
+        File.WriteAllText(Path.Combine(_home.CreateSubdirectory("mysql-prompt-assistant").FullName, "config.json"), config);
         var env = new Dictionary<string, string>
         {
             ["TERM"] = "xterm-256color",

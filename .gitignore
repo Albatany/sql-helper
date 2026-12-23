@@ -1,0 +1,6 @@
+# Editor and system files; the project folders have their own lists.
+*.kate-swp
+*.swp
+*~
+.DS_Store
+.env

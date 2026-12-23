@@ -18,9 +18,10 @@ public sealed partial record MysqlClient(string Path, string Version)
         var path = requested is null ? Search("mysql") ?? Search("mariadb") : requested.Contains('/') ? System.IO.Path.GetFullPath(requested) : Search(requested);
         if (path is null || !File.Exists(path))
         {
-            throw new UsageException(requested is null
-                ? "Klien mysql atau mariadb tidak ditemukan di PATH. Pasang paket default-mysql-client, atau pakai --mysql-path."
-                : $"Klien '{requested}' tidak ditemukan.");
+            throw requested is null
+                ? new UsageException("Klien mysql atau mariadb tidak ditemukan di PATH. Pasang paket default-mysql-client, atau pakai --mysql-path.",
+                    "No mysql or mariadb client was found in PATH. Install the package default-mysql-client, or use --mysql-path.")
+                : new UsageException($"Klien '{requested}' tidak ditemukan.", $"The client '{requested}' was not found.");
         }
         try
         {
@@ -30,14 +31,14 @@ public sealed partial record MysqlClient(string Path, string Version)
             if (!p.WaitForExit(5000))
             {
                 p.Kill();
-                return new(path, "versi tidak diketahui");
+                return new(path, "?");
             }
             var line = version.Result.Trim().Split('\n')[0];
             return new(path, line.StartsWith(path) ? line[path.Length..].Trim() : line);
         }
         catch (System.ComponentModel.Win32Exception e)
         {
-            throw new UsageException($"Klien '{path}' tidak bisa dijalankan: {e.Message}");
+            throw new UsageException($"Klien '{path}' tidak bisa dijalankan: {e.Message}", $"The client '{path}' cannot be started: {e.Message}");
         }
     }
 

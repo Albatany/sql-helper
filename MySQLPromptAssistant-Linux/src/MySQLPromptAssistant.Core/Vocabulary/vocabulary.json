@@ -1,99 +1,273 @@
 {
   "concepts": {
-    "Show": ["tampilkan", "tampilkanlah", "lihat", "lihatkan", "perlihatkan", "cari", "carikan", "ambil", "ambilkan", "tunjukkan", "tunjukan", "daftar", "siapa", "siapakah", "apa saja", "select", "show", "list", "display", "get", "find", "give"],
-    "Calculate": ["hitung", "hitunglah", "berapa", "berapakah", "calculate"],
-    "All": ["semua", "seluruh", "segala", "all", "every"],
-    "Data": ["data", "baris", "isi", "record", "records", "row", "rows", "hasil", "result", "results"],
-    "ColumnNoun": ["kolom", "field", "column", "columns"],
-    "Noise": ["tolong", "mohon", "coba", "saya", "aku", "kami", "ingin", "mau", "dong", "ya", "itu", "ini", "tersebut", "tadi", "saja", "para", "nilai", "tabel", "table", "untuk", "secara", "punya", "memiliki", "mempunyai", "please", "me", "the", "a", "an", "us", "have", "has", "value", "values", "than", "there", "are there", "is there"],
+    "Show": {
+      "id": ["tampilkan", "tampilkanlah", "lihat", "lihatkan", "perlihatkan", "cari", "carikan", "ambil", "ambilkan", "tunjukkan", "tunjukan", "daftar", "sebutkan", "munculkan", "dapatkan", "kasih lihat", "kasih tahu", "beri tahu", "beritahu", "siapa", "siapakah", "siapa saja", "apa", "apa saja", "apakah"],
+      "en": ["select", "show", "list", "display", "get", "find", "give", "fetch", "retrieve", "return", "print", "tell", "search", "search for", "look up", "see", "view", "what", "what is", "what are", "what was", "what were", "would like to see", "would like to know", "want to see", "want to know", "need to see"]
+    },
+    "Calculate": {
+      "id": ["hitung", "hitunglah", "berapa", "berapakah"],
+      "en": ["calculate", "compute", "how much", "how much is", "how much are"]
+    },
+    "All": { "id": ["semua", "seluruh", "segala"], "en": ["all", "every", "everything", "any"] },
+    "Data": {
+      "id": ["data", "baris", "isi", "hasil", "orang", "catatannya"],
+      "en": ["data", "record", "records", "row", "rows", "result", "results", "details", "information", "info", "people", "persons", "entries"]
+    },
+    "ColumnNoun": { "id": ["kolom", "field"], "en": ["column", "columns", "field", "fields"] },
 
-    "Jumlah": ["jumlah", "jumlahkan"],
-    "Count": ["banyak data", "banyaknya data", "jumlah data", "jumlah baris", "banyak", "banyaknya", "berapa banyak", "hitung banyaknya", "count", "count of", "number of", "how many", "total number of"],
-    "Sum": ["jumlah total", "total nilai", "total", "jumlah seluruh", "jumlah semua", "jumlah keseluruhan", "total seluruh", "total keseluruhan", "total semua", "sum", "sum of", "total of"],
-    "Avg": ["rata-rata", "rata rata", "rerata", "average", "average of", "avg", "mean"],
-    "High": ["tertinggi", "terbesar", "terbanyak", "termahal", "terbaru", "paling tinggi", "paling besar", "paling mahal", "nilai tertinggi", "nilai terbesar", "highest", "largest", "biggest", "maximum", "max", "maksimum", "latest", "newest"],
-    "Low": ["terendah", "terkecil", "tersedikit", "termurah", "paling rendah", "paling kecil", "paling murah", "nilai terendah", "nilai terkecil", "lowest", "smallest", "minimum", "min", "earliest"],
+    "Jumlah": { "id": ["jumlah", "jumlahkan"], "en": [] },
+    "Count": {
+      "id": ["banyak", "banyaknya", "banyak data", "banyaknya data", "jumlah data", "jumlah baris", "berapa banyak", "ada berapa", "ada berapa banyak", "hitung banyaknya"],
+      "en": ["count", "count of", "count the number of", "number of", "how many", "total number of", "total count of"]
+    },
+    "Sum": {
+      "id": ["total", "jumlah total", "total nilai", "jumlah seluruh", "jumlah semua", "jumlah keseluruhan", "total seluruh", "total keseluruhan", "total semua", "totalkan"],
+      "en": ["total", "sum", "sum of", "total of", "sum up", "combined"]
+    },
+    "Avg": { "id": ["rata-rata", "rata rata", "rerata", "rataan", "nilai rata-rata"], "en": ["average", "average of", "avg", "mean"] },
+    "High": {
+      "id": ["tertinggi", "terbesar", "terbanyak", "termahal", "terbaru", "terakhir", "termuda", "paling muda", "paling tinggi", "paling besar", "paling mahal", "paling baru", "paling akhir", "nilai tertinggi", "nilai terbesar", "maksimum"],
+      "en": ["highest", "largest", "biggest", "greatest", "maximum", "max", "most", "latest", "newest", "last", "most recent", "most recently", "most expensive", "priciest", "youngest"]
+    },
+    "Low": {
+      "id": ["terendah", "terkecil", "tersedikit", "termurah", "terlama", "tertua", "paling tua", "paling rendah", "paling kecil", "paling murah", "paling lama", "paling awal", "nilai terendah", "nilai terkecil"],
+      "en": ["lowest", "smallest", "least", "fewest", "minimum", "min", "earliest", "cheapest", "least expensive", "oldest", "longest serving", "longest-serving", "worked the longest", "worked here the longest", "been here the longest"]
+    },
 
-    "Gt": ["lebih dari", "lebih besar dari", "lebih besar daripada", "lebih tinggi dari", "di atas", "diatas", "melebihi", "setelah", "sesudah", "greater than", "more than", "above", "over", "higher than", "after"],
-    "Lt": ["kurang dari", "lebih kecil dari", "lebih kecil daripada", "lebih rendah dari", "di bawah", "dibawah", "sebelum", "less than", "below", "under", "lower than", "before"],
-    "Ge": ["lebih dari atau sama dengan", "lebih besar atau sama dengan", "lebih besar dari atau sama dengan", "lebih besar sama dengan", "tidak kurang dari", "greater than or equal to", "mulai dari"],
-    "Le": ["kurang dari atau sama dengan", "lebih kecil atau sama dengan", "lebih kecil dari atau sama dengan", "lebih kecil sama dengan", "tidak lebih dari", "tidak melebihi", "less than or equal to", "not more than"],
-    "BoundMin": ["minimal", "paling sedikit", "setidaknya", "setidak-tidaknya", "sekurang-kurangnya", "at least"],
-    "BoundMax": ["maksimal", "paling banyak", "paling tinggi sampai", "sebanyak-banyaknya", "at most", "up to"],
-    "Eq": ["sama dengan", "bernilai", "adalah", "ialah", "yaitu", "equals", "equal to", "is equal to", "is", "are"],
-    "Ne": ["tidak sama dengan", "tidak bernilai", "selain", "kecuali", "not equal to", "is not equal to", "other than"],
-    "Not": ["tidak", "bukan", "bukanlah", "not", "is not", "are not"],
-    "Between": ["antara", "di antara", "diantara", "berada di antara", "between"],
-    "Until": ["sampai", "hingga", "sampai dengan", "s/d", "to"],
-    "In": ["salah satu dari", "adalah salah satu dari", "termasuk dalam", "termasuk salah satu dari", "terdiri dari", "berada di dalam", "in", "one of", "any of"],
-    "Contains": ["mengandung", "berisi teks", "berisi", "mengandung kata", "mengandung teks", "memuat", "contains", "containing", "like"],
-    "StartsWith": ["diawali dengan", "diawali", "dimulai dengan", "berawalan", "berawal dengan", "starts with", "starting with", "begins with"],
-    "EndsWith": ["diakhiri dengan", "diakhiri", "berakhiran", "berakhir dengan", "ends with", "ending with"],
-    "IsNull": ["kosong", "belum diisi", "tidak diisi", "tidak memiliki nilai", "tidak ada nilainya", "null", "is null", "is empty"],
-    "IsNotNull": ["tidak kosong", "memiliki nilai", "sudah diisi", "tidak null", "bukan null", "is not null", "not null", "is not empty"],
-    "HasNo": ["tidak punya", "tidak memiliki", "tidak mempunyai", "belum punya", "belum memiliki", "belum mempunyai", "tanpa", "without", "have no", "has no"],
+    "Gt": {
+      "id": ["lebih dari", "lebih besar dari", "lebih besar daripada", "lebih tinggi dari", "lebih banyak dari", "di atas", "diatas", "melebihi", "setelah", "sesudah", "lebih mahal dari", "lebih mahal daripada"],
+      "en": ["greater than", "more than", "bigger than", "larger than", "higher than", "above", "over", "exceeds", "exceeding", "after", "later than", "more expensive than"]
+    },
+    "Lt": {
+      "id": ["kurang dari", "lebih kecil dari", "lebih kecil daripada", "lebih rendah dari", "lebih sedikit dari", "di bawah", "dibawah", "sebelum", "lebih murah dari", "lebih murah daripada"],
+      "en": ["less than", "fewer than", "smaller than", "lower than", "below", "under", "before", "earlier than", "cheaper than", "less expensive than"]
+    },
+    "Ge": {
+      "id": ["lebih dari atau sama dengan", "lebih besar atau sama dengan", "lebih besar dari atau sama dengan", "lebih besar sama dengan", "tidak kurang dari", "mulai dari", "mulai", "sejak"],
+      "en": ["greater than or equal to", "more than or equal to", "no less than", "not less than", "since", "starting from"]
+    },
+    "Le": {
+      "id": ["kurang dari atau sama dengan", "lebih kecil atau sama dengan", "lebih kecil dari atau sama dengan", "lebih kecil sama dengan", "tidak lebih dari", "tidak melebihi"],
+      "en": ["less than or equal to", "no more than", "not more than"]
+    },
+    "BoundMin": { "id": ["minimal", "paling sedikit", "setidaknya", "setidak-tidaknya", "sekurang-kurangnya", "sedikitnya"], "en": ["at least", "minimum of"] },
+    "BoundMax": { "id": ["maksimal", "paling banyak", "paling tinggi sampai", "sebanyak-banyaknya"], "en": ["at most", "up to", "maximum of"] },
+    "Eq": {
+      "id": ["sama dengan", "bernilai", "adalah", "ialah", "yaitu", "merupakan"],
+      "en": ["equals", "equal to", "is equal to", "is", "are", "was", "were", "be", "been", "have been", "has been", "had been", "being"]
+    },
+    "Ne": { "id": ["tidak sama dengan", "tidak bernilai"], "en": ["not equal to", "is not equal to"] },
+    "Not": {
+      "id": ["tidak", "bukan", "bukanlah", "belum"],
+      "en": ["not", "is not", "are not", "was not", "were not", "do not", "does not", "did not", "have not", "has not", "neither"]
+    },
+    "Has": { "id": ["punya", "memiliki", "mempunyai", "ada", "adakah", "terdapat", "sudah ada", "sudah punya"], "en": ["have", "has", "had", "having"] },
+    "HasNo": {
+      "id": ["tidak punya", "tidak memiliki", "tidak mempunyai", "tidak ada", "belum punya", "belum memiliki", "belum mempunyai", "belum ada", "belum pernah", "tidak pernah", "tanpa"],
+      "en": ["without", "no", "have no", "has no", "do not have", "does not have", "did not have", "never", "have never", "has never", "have never been", "has never been", "never been", "do not belong to", "does not belong to", "are not in any", "is not in any", "not in any", "lacking", "missing a", "missing an", "missing their"]
+    },
+    "Between": { "id": ["antara", "di antara", "diantara", "berada di antara", "berkisar antara"], "en": ["between"] },
+    "Until": { "id": ["sampai", "hingga", "sampai dengan", "s/d"], "en": ["to", "until", "till", "through"] },
+    "In": {
+      "id": ["salah satu dari", "adalah salah satu dari", "termasuk dalam", "termasuk salah satu dari", "terdiri dari", "berada di dalam"],
+      "en": ["in", "belong to", "belongs to", "belonging to", "one of", "is one of", "any of", "either"]
+    },
+    "Contains": {
+      "id": ["mengandung", "berisi teks", "berisi", "mengandung kata", "mengandung teks", "mengandung huruf", "memuat", "memuat kata", "ada kata", "ada huruf", "mirip", "mirip dengan", "menyerupai", "seperti"],
+      "en": ["contains", "containing", "contain", "contains the word", "containing the word", "like", "includes the word", "with the word", "similar to", "resembling"]
+    },
+    "StartsWith": {
+      "id": ["diawali dengan", "diawali", "diawali huruf", "dimulai dengan", "dimulai huruf", "dimulai dari huruf", "berawalan", "berawalan huruf", "berawal dengan"],
+      "en": ["starts with", "starting with", "start with", "begins with", "beginning with", "begin with", "starts with the letter", "start with the letter", "begins with the letter", "begin with the letter"]
+    },
+    "EndsWith": {
+      "id": ["diakhiri dengan", "diakhiri", "diakhiri huruf", "berakhiran", "berakhiran huruf", "berakhir dengan"],
+      "en": ["ends with", "ending with", "end with", "ends with the letter", "end with the letter", "ends in", "ending in", "end in"]
+    },
+    "IsNull": {
+      "id": ["kosong", "belum diisi", "tidak diisi", "belum terisi", "tidak memiliki nilai", "tidak ada nilainya", "null"],
+      "en": ["null", "is null", "is empty", "empty", "blank", "is blank", "missing", "is missing", "not filled in", "is not filled in", "is not set"]
+    },
+    "IsNotNull": {
+      "id": ["tidak kosong", "memiliki nilai", "sudah diisi", "sudah terisi", "terisi", "tidak null", "bukan null"],
+      "en": ["is not null", "not null", "is not empty", "not empty", "is filled in", "filled in", "is not missing"]
+    },
+    "Zero": { "id": ["habis"], "en": ["out of stock", "sold out"] },
+    "Available": { "id": ["tersedia"], "en": ["in stock", "available"] },
+    "Resides": {
+      "id": ["tinggal di", "berada di", "beralamat di", "berlokasi di", "berdomisili di", "terletak di", "berasal dari"],
+      "en": ["live in", "lives in", "living in", "located in", "based in", "reside in", "residing in", "come from", "comes from"]
+    },
 
-    "And": ["dan", "serta", "dan juga", "and"],
-    "Or": ["atau", "or"],
-    "Beserta": ["beserta", "bersama", "bersama dengan", "berikut", "along with", "together with"],
-    "Where": ["yang", "dimana", "di mana", "jika", "apabila", "bila", "where", "whose", "that", "who", "having"],
-    "With": ["dengan", "with"],
-    "ConditionNoun": ["kondisi", "syarat", "filter", "condition", "conditions"],
-    "From": ["dari", "dari tabel", "di", "di tabel", "pada", "pada tabel", "from", "of", "from table"],
-    "GroupBy": ["per", "per kelompok", "untuk setiap", "di setiap", "setiap", "tiap", "untuk tiap", "di tiap", "masing-masing", "kelompokkan", "kelompokan", "kelompokkan berdasarkan", "kelompokkan per", "kelompokkan menurut", "dikelompokkan", "dikelompokkan berdasarkan", "dikelompokkan per", "dikelompokkan menurut", "group by", "grouped by", "for each", "each"],
-    "By": ["berdasarkan", "menurut", "by"],
-    "OrderBy": ["urutkan", "urutkan berdasarkan", "urutkan menurut", "diurutkan", "diurutkan berdasarkan", "diurutkan menurut", "susun", "susun berdasarkan", "disusun berdasarkan", "terurut berdasarkan", "order by", "ordered by", "sort", "sort by", "sorted by"],
-    "Desc": ["terbesar ke terkecil", "dari terbesar ke terkecil", "dari yang terbesar ke terkecil", "dari yang terbesar", "tertinggi ke terendah", "dari tertinggi ke terendah", "dari yang tertinggi ke terendah", "dari yang tertinggi", "terbaru ke terlama", "dari terbaru ke terlama", "menurun", "dari z ke a", "z ke a", "desc", "descending", "in descending order", "from highest to lowest"],
-    "Asc": ["terkecil ke terbesar", "dari terkecil ke terbesar", "dari yang terkecil ke terbesar", "dari yang terkecil", "terendah ke tertinggi", "dari terendah ke tertinggi", "dari yang terendah ke tertinggi", "dari yang terendah", "terlama ke terbaru", "dari terlama ke terbaru", "menaik", "dari a ke z", "a ke z", "asc", "ascending", "in ascending order", "from lowest to highest"],
-    "Limit": ["batasi", "batasi menjadi", "batasi hanya", "batasi sampai", "sebanyak", "hanya", "limit", "limit to", "limited to", "only"],
-    "Top": ["teratas", "pertama", "top", "first"],
-    "Distinct": ["unik", "berbeda", "yang berbeda", "yang unik", "tanpa duplikat", "tanpa duplikasi", "hapus duplikat", "hilangkan duplikat", "distinct", "unique", "different"],
-    "As": ["sebagai", "alias", "as", "diberi nama"],
-    "JoinInner": ["gabungkan", "gabungkan dengan", "digabung dengan", "digabungkan dengan", "join", "inner join", "join with", "joined with"],
-    "JoinLeft": ["left join", "gabung kiri", "gabungan kiri", "left outer join"],
-    "JoinRight": ["right join", "gabung kanan", "gabungan kanan", "right outer join"],
-    "Including": ["termasuk", "meskipun", "walaupun", "including", "even if"],
+    "And": { "id": ["dan", "serta", "dan juga", "sama", "maupun", "sekaligus", "tapi", "tetapi", "namun"], "en": ["and", "&", "as well as", "nor"] },
+    "Or": { "id": ["atau", "ataupun"], "en": ["or"] },
+    "Beserta": { "id": ["beserta", "bersama", "bersama dengan", "berikut", "lengkap dengan"], "en": ["along with", "together with", "plus"] },
+    "Where": { "id": ["yang", "dimana", "di mana", "jika", "apabila", "bila", "kalau", "yang mana"], "en": ["where", "whose", "that", "who", "which", "if", "when"] },
+    "With": { "id": ["dengan"], "en": ["with"] },
+    "ConditionNoun": { "id": ["kondisi", "syarat", "filter"], "en": ["condition", "conditions", "filter", "filters"] },
+    "From": { "id": ["dari", "dari tabel", "di", "di tabel", "pada", "pada tabel", "milik", "dalam", "di dalam", "tentang"], "en": ["from", "of", "from table", "about", "on", "at", "for", "during"] },
+    "Except": { "id": ["kecuali", "selain", "terkecuali", "tapi bukan", "tetapi bukan", "namun bukan"], "en": ["except", "except for", "excluding", "other than", "but", "but not", "besides", "apart from"] },
+    "Happened": {
+      "id": ["masuk", "masuk kerja", "mulai kerja", "mulai bekerja", "bergabung", "terdaftar", "dibuat", "ditambahkan", "terjadi", "tercatat", "dilakukan", "melakukan", "membuat"],
+      "en": ["joined", "hired", "started", "started working", "placed", "place", "wrote", "posted", "submitted", "left a", "created", "made", "added", "registered", "signed up", "dated", "happened", "recorded", "issued", "received"]
+    },
 
-    "Add": ["tambahkan", "tambah", "tambahin", "add", "also show"],
-    "Remove": ["hapus", "hapuskan", "hilangkan", "buang", "remove", "delete"],
-    "Replace": ["ganti", "gantikan", "ubah", "change", "replace"],
-    "Into": ["menjadi", "jadi", "ke", "into"],
-    "OrderNoun": ["pengurutan", "urutan", "sorting", "ordering", "order"],
-    "LimitNoun": ["batas", "batasan", "pembatasan", "limitnya"],
-    "GroupNoun": ["pengelompokan", "pengelompokkan", "kelompok", "grouping"],
-    "Undo": ["kembali ke query sebelumnya", "kembali ke sebelumnya", "query sebelumnya", "batalkan perubahan", "batalkan perubahan terakhir", "undo", "go back to the previous query", "previous query"],
-    "Then": ["lalu", "kemudian", "then"],
+    "GroupBy": {
+      "id": ["per", "per kelompok", "untuk setiap", "di setiap", "pada setiap", "setiap", "tiap", "tiap-tiap", "untuk tiap", "di tiap", "pada tiap", "masing-masing", "di masing-masing", "untuk masing-masing", "kelompokkan", "kelompokan", "kelompokkan berdasarkan", "kelompokkan per", "kelompokkan menurut", "dikelompokkan", "dikelompokkan berdasarkan", "dikelompokkan per", "dikelompokkan menurut"],
+      "en": ["per", "group by", "group them by", "grouped by", "for each", "each", "in each", "of each", "by each", "for every", "in every", "broken down by"]
+    },
+    "By": { "id": ["berdasarkan", "menurut", "sesuai"], "en": ["by", "based on", "according to"] },
+    "OrderBy": {
+      "id": ["urutkan", "urutkan berdasarkan", "urutkan menurut", "diurutkan", "diurutkan berdasarkan", "diurutkan menurut", "urut", "urut berdasarkan", "susun", "susun berdasarkan", "disusun berdasarkan", "terurut", "terurut berdasarkan"],
+      "en": ["order by", "ordered by", "sort", "sort by", "sorted", "sorted by", "arrange", "arrange by", "arranged by", "rank by", "ranked by"]
+    },
+    "Desc": {
+      "id": ["terbesar ke terkecil", "dari terbesar ke terkecil", "dari yang terbesar ke terkecil", "dari yang terbesar", "tertinggi ke terendah", "dari tertinggi ke terendah", "dari yang tertinggi ke terendah", "dari yang tertinggi", "besar ke kecil", "dari besar ke kecil", "tinggi ke rendah", "dari tinggi ke rendah", "mahal ke murah", "dari mahal ke murah", "terbaru ke terlama", "dari terbaru ke terlama", "menurun", "dari z ke a", "z ke a", "z-a"],
+      "en": ["desc", "descending", "in descending order", "from highest to lowest", "highest to lowest", "from high to low", "high to low", "from largest to smallest", "largest to smallest", "newest to oldest", "from newest to oldest", "in reverse order", "z to a", "from z to a"]
+    },
+    "Asc": {
+      "id": ["terkecil ke terbesar", "dari terkecil ke terbesar", "dari yang terkecil ke terbesar", "dari yang terkecil", "terendah ke tertinggi", "dari terendah ke tertinggi", "dari yang terendah ke tertinggi", "dari yang terendah", "kecil ke besar", "dari kecil ke besar", "rendah ke tinggi", "dari rendah ke tinggi", "murah ke mahal", "dari murah ke mahal", "terlama ke terbaru", "dari terlama ke terbaru", "menaik", "dari a ke z", "a ke z", "a-z", "abjad", "sesuai abjad", "menurut abjad", "berdasarkan abjad"],
+      "en": ["asc", "ascending", "in ascending order", "from lowest to highest", "lowest to highest", "from low to high", "low to high", "from smallest to largest", "smallest to largest", "oldest to newest", "from oldest to newest", "a to z", "from a to z", "alphabetically", "in alphabetical order"]
+    },
+    "Limit": { "id": ["batasi", "batasi menjadi", "batasi hanya", "batasi sampai", "sebanyak", "hanya", "cukup", "cuma", "cuman", "khusus"], "en": ["limit", "limit to", "limited to", "limit it to", "only", "just"] },
+    "Top": { "id": ["teratas", "pertama", "dulu", "terlebih dahulu"], "en": ["top", "first"] },
+    "Distinct": {
+      "id": ["unik", "berbeda", "yang berbeda", "yang unik", "yang beda", "tanpa duplikat", "tanpa duplikasi", "tanpa pengulangan", "hapus duplikat", "hilangkan duplikat"],
+      "en": ["distinct", "unique", "different", "without duplicates", "no duplicates", "remove duplicates"]
+    },
+    "As": { "id": ["sebagai", "alias", "diberi nama"], "en": ["as", "alias"] },
+    "JoinInner": { "id": ["gabungkan", "gabungkan dengan", "digabung dengan", "digabungkan dengan"], "en": ["join", "inner join", "join with", "joined with", "combined with"] },
+    "JoinLeft": { "id": ["gabung kiri", "gabungan kiri"], "en": ["left join", "left outer join"] },
+    "JoinRight": { "id": ["gabung kanan", "gabungan kanan"], "en": ["right join", "right outer join"] },
+    "Including": { "id": ["termasuk", "meskipun", "walaupun"], "en": ["including", "even if", "even those"] },
 
-    "Unsupported": ["update", "perbarui", "insert", "masukkan", "sisipkan", "drop", "alter", "truncate", "kosongkan", "create", "buat tabel", "buatkan tabel", "union", "gabungan query", "subquery", "subkueri", "window function", "over partition", "stored procedure", "prosedur", "trigger", "commit", "rollback", "transaksi database", "start transaction", "grant", "revoke"]
+    "Add": { "id": ["tambahkan", "tambah", "sertakan", "tampilkan juga"], "en": ["add", "also show", "also include", "also add", "include"] },
+    "Remove": { "id": ["hapus", "hapuskan", "hilangkan", "buang"], "en": ["remove", "delete", "hide", "take out"] },
+    "Replace": { "id": ["ganti", "gantikan", "ubah", "jadikan"], "en": ["change", "replace", "make it", "switch"] },
+    "Into": { "id": ["menjadi", "jadi", "ke"], "en": ["into"] },
+    "OrderNoun": { "id": ["pengurutan", "urutan"], "en": ["sorting", "ordering", "order", "sort order"] },
+    "LimitNoun": { "id": ["batas", "batasan", "pembatasan"], "en": [] },
+    "GroupNoun": { "id": ["pengelompokan", "pengelompokkan", "kelompok"], "en": ["grouping"] },
+    "Undo": {
+      "id": ["kembali ke query sebelumnya", "kembali ke sebelumnya", "query sebelumnya", "batalkan perubahan", "batalkan perubahan terakhir"],
+      "en": ["undo", "undo that", "go back", "go back to the previous query", "previous query"]
+    },
+    "About": { "id": ["bagaimana dengan", "bagaimana kalau", "bagaimana jika", "bagaimana bila"], "en": ["what about", "how about", "what if", "instead"] },
+    "Reverse": { "id": ["balik", "balikkan", "dibalik"], "en": ["reverse", "reversed"] },
+    "Then": { "id": ["lalu", "kemudian", "terus", "selanjutnya", "sekarang"], "en": ["then", "after that", "now", "next"] },
+
+    "Times": { "id": ["kali"], "en": ["times"] },
+    "Unit": { "id": ["buah", "unit", "pcs", "rupiah", "kg", "gram"], "en": ["units", "pieces", "dollar", "dollars", "euros", "usd", "idr", "years old"] },
+    "Noise": {
+      "id": ["tolong", "mohon", "coba", "saya", "aku", "kami", "kita", "ingin", "mau", "dong", "sih", "deh", "nih", "kok", "ya", "itu", "ini", "tersebut", "tadi", "saja", "nya", "para", "nilai", "tabel", "untuk", "secara", "halo", "hai", "bisa", "bisakah", "boleh", "terima kasih", "makasih", "mana", "sudah", "telah", "masih", "pernah", "tinggal", "berada", "bekerja", "agar", "supaya", "sekali", "di sini", "disini", "di perusahaan ini", "di toko ini", "di kantor ini", "di sekolah ini", "di database", "di database ini", "lebih dulu", "juga", "huruf", "kata", "memang", "sebenarnya", "tepat", "persis", "manapun", "siapapun", "apapun"],
+      "en": ["please", "me", "the", "a", "an", "us", "i", "you", "we", "our", "your", "my", "can", "could", "would", "want", "need", "hello", "hi", "hey", "thanks", "thank you", "value", "values", "table", "than", "there", "are there", "is there", "do we have", "do you have", "do i have", "in the database", "in total", "their", "them", "they", "its", "it", "those", "these", "this", "also", "still", "already", "currently", "ones", "one", "work", "works", "working", "live", "lives", "living", "letter", "word", "do", "does", "did", "let", "by the way", "exactly", "precisely", "really", "ever", "yet", "here", "in here", "anything", "something", "in this company", "in our company", "in this store", "in our store", "in this shop", "in our shop", "in this school", "in our school"]
+    },
+
+    "Unsupported": {
+      "id": ["perbarui", "masukkan", "sisipkan", "kosongkan", "buat tabel", "buatkan tabel", "gabungan query", "subkueri", "prosedur", "transaksi database", "naikkan", "turunkan", "pindahkan", "pecat", "batalkan", "setel"],
+      "en": ["update", "insert", "drop", "alter", "truncate", "create", "union", "subquery", "window function", "over partition", "stored procedure", "trigger", "commit", "rollback", "start transaction", "grant", "revoke", "raise", "increase", "decrease", "reduce", "modify", "rename", "cancel", "fire", "move", "set"]
+    }
   },
+
+  "impliedColumns": {
+    "termahal": "harga", "paling mahal": "harga", "most expensive": "harga", "priciest": "harga",
+    "termurah": "harga", "paling murah": "harga", "cheapest": "harga", "least expensive": "harga",
+    "lebih mahal dari": "harga", "lebih mahal daripada": "harga", "more expensive than": "harga",
+    "lebih murah dari": "harga", "lebih murah daripada": "harga", "cheaper than": "harga", "less expensive than": "harga",
+    "mahal ke murah": "harga", "dari mahal ke murah": "harga", "murah ke mahal": "harga", "dari murah ke mahal": "harga",
+    "termuda": "@birth", "paling muda": "@birth", "youngest": "@birth", "tertua": "@birth", "paling tua": "@birth", "oldest": "@birth",
+    "terbaru": "@date", "terakhir": "@date", "paling baru": "@date", "paling akhir": "@date", "terlama": "@date", "paling lama": "@date", "paling awal": "@date",
+    "latest": "@date", "newest": "@date", "last": "@date", "most recent": "@date", "most recently": "@date", "earliest": "@date",
+    "longest serving": "@date", "longest-serving": "@date", "worked the longest": "@date", "worked here the longest": "@date", "been here the longest": "@date",
+    "terbaru ke terlama": "@date", "dari terbaru ke terlama": "@date", "terlama ke terbaru": "@date", "dari terlama ke terbaru": "@date",
+    "newest to oldest": "@date", "from newest to oldest": "@date", "oldest to newest": "@date", "from oldest to newest": "@date",
+    "abjad": "@name", "sesuai abjad": "@name", "menurut abjad": "@name", "berdasarkan abjad": "@name", "dari a ke z": "@name", "a ke z": "@name", "a-z": "@name",
+    "dari z ke a": "@name", "z ke a": "@name", "z-a": "@name",
+    "alphabetically": "@name", "in alphabetical order": "@name", "a to z": "@name", "from a to z": "@name", "z to a": "@name", "from z to a": "@name",
+    "habis": "stok", "out of stock": "stok", "sold out": "stok", "tersedia": "stok", "in stock": "stok", "available": "stok"
+  },
+
+  "amountOperators": ["di atas", "diatas", "di bawah", "dibawah", "above", "over", "below", "under"],
+  "timeOnlyOperators": ["setelah", "sesudah", "sebelum", "sejak", "after", "before", "since", "later than", "earlier than"],
+  "timeOrNumberOperators": ["mulai", "mulai dari", "starting from", "until", "till", "to", "through", "sampai", "hingga", "sampai dengan", "antara", "di antara", "diantara", "between"],
+
+  "shorthand": {
+    "id": {
+      "yg": "yang", "dgn": "dengan", "dg": "dengan", "utk": "untuk", "dr": "dari", "tdk": "tidak", "gak": "tidak", "ga": "tidak", "gk": "tidak", "ngga": "tidak", "nggak": "tidak", "enggak": "tidak", "engga": "tidak", "tak": "tidak", "blm": "belum", "sdh": "sudah", "udah": "sudah", "udh": "sudah",
+      "jml": "jumlah", "jmlh": "jumlah", "tgl": "tanggal", "thn": "tahun", "bln": "bulan", "hr": "hari", "rata2": "rata-rata", "rerata2": "rata-rata", "masing2": "masing-masing", "tiap2": "tiap-tiap", "krg": "kurang", "lbh": "lebih", "sampe": "sampai", "sm": "sama", "atw": "atau", "trus": "terus",
+      "gede": "besar", "terus2an": "terus", "duit": "uang", "liat": "lihat", "liatin": "lihatkan", "kasi": "kasih", "tau": "tahu", "gimana": "bagaimana", "kalo": "kalau", "nampilin": "tampilkan", "tampilin": "tampilkan", "munculin": "munculkan", "tunjukin": "tunjukkan", "cariin": "carikan", "ambilin": "ambilkan", "urutin": "urutkan", "diurutin": "diurutkan", "itungin": "hitung", "hitungin": "hitung", "itung": "hitung", "kelompokin": "kelompokkan", "tambahin": "tambahkan", "hapusin": "hapus", "gantiin": "ganti", "batesin": "batasi", "batasin": "batasi", "gabungin": "gabungkan",
+      "berapaan": "berapa", "brp": "berapa", "brapa": "berapa", "smua": "semua", "semuanya": "semua", "seluruhnya": "semua", "doang": "saja", "aja": "saja", "bgt": "sekali", "banget": "sekali", "makasi": "makasih", "tq": "makasih"
+    },
+    "en": {
+      "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "have not", "can't": "not", "won't": "not",
+      "what's": "what is", "who's": "who is", "i'd": "i would", "i'll": "i", "i'm": "i", "we've": "we have", "let's": "let us", "there's": "there",
+      "everyone": "all people", "everybody": "all people", "anyone": "any people", "w/": "with", "w/o": "without", "avg.": "average", "no.": "number", "pls": "please", "plz": "please", "thx": "thanks"
+    }
+  },
+
   "entitySynonyms": [
-    ["pegawai", "karyawan", "staf", "employee", "staff"],
-    ["bagian", "departemen", "department", "dept"],
-    ["gaji", "upah", "salary", "wage"],
+    ["pegawai", "karyawan", "staf", "pekerja", "employee", "staff", "worker"],
+    ["bagian", "departemen", "department", "dept", "divisi", "division"],
+    ["gaji", "upah", "salary", "wage", "income", "penghasilan", "pendapatan"],
     ["nama", "name"],
     ["kode", "code"],
-    ["tanggal", "tgl", "date"],
+    ["tanggal", "date"],
     ["alamat", "address"],
-    ["kota", "city"],
+    ["kota", "city", "town"],
     ["umur", "usia", "age"],
-    ["telepon", "telp", "telpon", "phone"],
-    ["pelanggan", "customer", "konsumen"],
-    ["produk", "product", "barang"],
+    ["telepon", "telp", "telpon", "tlp", "phone", "telephone", "hp", "handphone", "ponsel"],
+    ["pelanggan", "customer", "konsumen", "pembeli", "client", "klien"],
+    ["produk", "product", "barang", "item"],
     ["harga", "price"],
-    ["stok", "stock", "persediaan"],
+    ["stok", "stock", "persediaan", "inventory"],
     ["pesanan", "order"],
-    ["pemasok", "supplier"],
+    ["pemasok", "supplier", "vendor"],
     ["kategori", "category"],
-    ["jabatan", "position", "posisi"]
+    ["jabatan", "position", "posisi"],
+    ["jumlah", "quantity", "qty"],
+    ["nilai", "score", "grade"],
+    ["siswa", "murid", "student"],
+    ["guru", "teacher"],
+    ["buku", "book"],
+    ["minimum", "minimal", "min"]
   ],
+
+  "codeWords": {
+    "L/P": { "L": ["laki-laki", "laki laki", "pria", "cowok", "male", "men", "boys"], "P": ["perempuan", "wanita", "cewek", "female", "women", "girls"] },
+    "F/M": { "M": ["male", "men", "boys", "laki-laki", "laki laki", "pria"], "F": ["female", "women", "girls", "perempuan", "wanita"] }
+  },
+  "entityVerbs": {
+    "gaji": ["earn", "earning", "make", "making", "pay", "paid", "digaji", "bergaji", "dibayar", "berpenghasilan"],
+    "harga": ["cost", "costing", "priced", "seharga"],
+    "nama": ["named", "called", "bernama"],
+    "umur": ["aged", "berumur", "berusia"]
+  },
+
+  "purchaseVerbs": ["beli", "membeli", "dibeli", "belanja", "berbelanja", "terjual", "sold", "bought", "purchased"],
+  "salesNouns": ["penjualan", "belanja", "sale", "spending", "transaksi", "transaction"],
+  "purchaseTables": ["pesanan", "penjualan", "sale", "transaksi", "transaction", "pembelian", "purchase"],
+
+  "wordPairs": { "alamat email": "email", "email address": "email", "email addresses": "email", "nama lengkap": "nama", "full name": "name", "full names": "names" },
+  "columnQualifiers": ["lengkap", "depan", "belakang", "tengah", "panggilan", "asli", "asal", "tujuan", "lahir", "kelahiran", "kantor", "rumah", "pribadi", "lama", "baru", "resmi"],
+
+  "months": {
+    "id": { "januari": 1, "jan": 1, "februari": 2, "pebruari": 2, "feb": 2, "maret": 3, "april": 4, "apr": 4, "mei": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7, "agustus": 8, "agu": 8, "agt": 8, "september": 9, "sep": 9, "sept": 9, "oktober": 10, "okt": 10, "november": 11, "nopember": 11, "nov": 11, "desember": 12, "des": 12 },
+    "en": { "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "april": 4, "apr": 4, "may": 5, "june": 6, "jun": 6, "july": 7, "jul": 7, "august": 8, "aug": 8, "september": 9, "sep": 9, "sept": 9, "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12 }
+  },
+  "timeUnits": {
+    "id": { "hari": "Day", "minggu": "Week", "pekan": "Week", "bulan": "Month", "tahun": "Year" },
+    "en": { "day": "Day", "days": "Day", "week": "Week", "weeks": "Week", "month": "Month", "months": "Month", "year": "Year", "years": "Year" }
+  },
+  "periodWords": {
+    "id": { "Today": ["hari ini"], "Yesterday": ["kemarin"], "Tomorrow": ["besok"], "This": ["ini"], "Previous": ["lalu", "yang lalu", "kemarin"], "Next": ["depan"], "Recent": ["terakhir", "terakhir ini", "belakangan", "belakangan ini"], "Ago": ["lalu", "yang lalu"] },
+    "en": { "Today": ["today"], "Yesterday": ["yesterday"], "Tomorrow": ["tomorrow"], "This": ["this", "current"], "Previous": ["last", "previous"], "Next": ["next"], "Recent": ["last", "past"], "Ago": ["ago"] }
+  },
   "multipliers": {
-    "ribu": 1000, "rb": 1000, "thousand": 1000,
-    "juta": 1000000, "jt": 1000000, "million": 1000000,
-    "miliar": 1000000000, "milyar": 1000000000, "billion": 1000000000,
-    "triliun": 1000000000000, "trillion": 1000000000000
+    "id": { "ribu": 1000, "rb": 1000, "k": 1000, "juta": 1000000, "jt": 1000000, "m": 1000000, "miliar": 1000000000, "milyar": 1000000000, "triliun": 1000000000000 },
+    "en": { "thousand": 1000, "k": 1000, "million": 1000000, "m": 1000000, "billion": 1000000000, "trillion": 1000000000000 }
   },
   "numberWords": {
-    "satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5, "enam": 6, "tujuh": 7, "delapan": 8, "sembilan": 9, "sepuluh": 10,
-    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10
+    "id": { "nol": 0, "satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5, "enam": 6, "tujuh": 7, "delapan": 8, "sembilan": 9, "sepuluh": 10, "sebelas": 11, "seratus": 100, "seribu": 1000 },
+    "en": { "zero": 0, "false": 0, "true": 1, "once": 1, "twice": 2, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20, "hundred": 100 }
   }
 }

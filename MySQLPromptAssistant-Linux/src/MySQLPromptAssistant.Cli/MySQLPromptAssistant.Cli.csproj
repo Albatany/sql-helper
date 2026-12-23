@@ -3,11 +3,14 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>mysql-assistant</AssemblyName>
     <RootNamespace>MySQLPromptAssistant.Cli</RootNamespace>
+    <LinuxOnly>true</LinuxOnly>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../MySQLPromptAssistant.Ai/MySQLPromptAssistant.Ai.csproj" />
     <ProjectReference Include="../MySQLPromptAssistant.Core/MySQLPromptAssistant.Core.csproj" />
     <ProjectReference Include="../MySQLPromptAssistant.Database/MySQLPromptAssistant.Database.csproj" />
     <ProjectReference Include="../MySQLPromptAssistant.LinuxTerminal/MySQLPromptAssistant.LinuxTerminal.csproj" />
+    <ProjectReference Include="../MySQLPromptAssistant.PromptUi/MySQLPromptAssistant.PromptUi.csproj" />
   </ItemGroup>
   <!-- Compile the native PTY helper with the app so the two can never be out of step. -->
   <PropertyGroup>

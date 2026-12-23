@@ -1,0 +1,14 @@
+{
+  "name": "shop",
+  "tables": {
+    "customers": ["id int pk", "name varchar", "city varchar", "email varchar"],
+    "products": ["id int pk", "name varchar", "price decimal", "stock int", "reorder_level int", "active tinyint(1)"],
+    "orders": ["id int pk", "customer_id int", "order_date date", "status enum('new','paid','shipped','cancelled')", "total decimal"],
+    "order_items": ["order_id int pk", "product_id int pk", "quantity int", "unit_price decimal"]
+  },
+  "foreignKeys": [
+    "fk_order_customer: orders(customer_id) -> customers(id)",
+    "fk_item_order: order_items(order_id) -> orders(id)",
+    "fk_item_product: order_items(product_id) -> products(id)"
+  ]
+}

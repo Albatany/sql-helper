@@ -1,0 +1,862 @@
+[
+  {
+    "sql": "SELECT * FROM customers",
+    "typed": "SELECT * FROM customers;"
+  },
+  {
+    "sql": "SELECT c.name, COUNT(o.id) AS total_orders FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name ORDER BY total_orders DESC LIMIT 10;",
+    "typed": "SELECT c.name, COUNT(o.id) AS total_orders FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name ORDER BY total_orders DESC LIMIT 10;"
+  },
+  {
+    "sql": "SELECT name, price FROM products WHERE price BETWEEN 10 AND 50 AND stock > 0 ORDER BY price;",
+    "typed": "SELECT name, price FROM products WHERE price BETWEEN 10 AND 50 AND stock > 0 ORDER BY price;"
+  },
+  {
+    "sql": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS bulan, SUM(total) AS omzet FROM orders GROUP BY DATE_FORMAT(order_date, '%Y-%m') ORDER BY bulan;",
+    "typed": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS bulan, SUM(total) AS omzet FROM orders GROUP BY DATE_FORMAT(order_date, '%Y-%m') ORDER BY bulan;"
+  },
+  {
+    "sql": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS bulan, SUM(total) omzet FROM orders GROUP BY bulan ORDER BY 1 DESC LIMIT 12 OFFSET 0",
+    "typed": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS bulan, SUM(total) omzet FROM orders GROUP BY bulan ORDER BY 1 DESC LIMIT 12 OFFSET 0;"
+  },
+  {
+    "sql": "WITH ranked AS (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY o.customer_id ORDER BY o.order_date DESC) AS rn FROM orders o) SELECT c.name, r.order_date, r.total FROM ranked r JOIN customers c ON c.id = r.customer_id WHERE r.rn = 1;",
+    "typed": "WITH ranked AS (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY o.customer_id ORDER BY o.order_date DESC) AS rn FROM orders o) SELECT c.name, r.order_date, r.total FROM ranked r JOIN customers c ON c.id = r.customer_id WHERE r.rn = 1;"
+  },
+  {
+    "sql": "SELECT p.name, SUM(oi.quantity) AS sold FROM products AS p INNER JOIN order_items AS oi ON oi.product_id = p.id GROUP BY p.id, p.name HAVING SUM(oi.quantity) > 5 ORDER BY sold DESC",
+    "typed": "SELECT p.name, SUM(oi.quantity) AS sold FROM products AS p INNER JOIN order_items AS oi ON oi.product_id = p.id GROUP BY p.id, p.name HAVING SUM(oi.quantity) > 5 ORDER BY sold DESC;"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders WHERE customer_id IS NOT NULL)",
+    "typed": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders WHERE customer_id IS NOT NULL);"
+  },
+  {
+    "sql": "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.order_date >= CURDATE() - INTERVAL 30 DAY)",
+    "typed": "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.order_date >= CURDATE() - INTERVAL 30 DAY);"
+  },
+  {
+    "sql": "SELECT status, COUNT(*) AS jumlah, ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM orders), 2) AS persen FROM orders GROUP BY status",
+    "typed": "SELECT status, COUNT(*) AS jumlah, ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM orders), 2) AS persen FROM orders GROUP BY status;"
+  },
+  {
+    "sql": "SELECT CASE WHEN total >= 1000 THEN 'besar' WHEN total >= 100 THEN 'sedang' ELSE 'kecil' END AS kelas, COUNT(*) FROM orders GROUP BY kelas",
+    "typed": "SELECT CASE WHEN total >= 1000 THEN 'besar' WHEN total >= 100 THEN 'sedang' ELSE 'kecil' END AS kelas, COUNT(*) FROM orders GROUP BY kelas;"
+  },
+  {
+    "sql": "SELECT name, price, RANK() OVER (ORDER BY price DESC) AS rank FROM products ORDER BY rank LIMIT 5",
+    "typed": "SELECT name, price, RANK() OVER (ORDER BY price DESC) AS `rank` FROM products ORDER BY `rank` LIMIT 5;"
+  },
+  {
+    "sql": "SELECT AVG(total) FROM orders WHERE order_date >= '2026-01-01' AND order_date < '2027-01-01'",
+    "typed": "SELECT AVG(total) FROM orders WHERE order_date >= '2026-01-01' AND order_date < '2027-01-01';"
+  },
+  {
+    "sql": "SELECT AVG(total) FROM orders WHERE order_date >= DATE '2026-01-01' AND order_date < DATE_ADD('2026-01-01', INTERVAL 1 YEAR)",
+    "typed": "SELECT AVG(total) FROM orders WHERE order_date >= DATE '2026-01-01' AND order_date < DATE_ADD('2026-01-01', INTERVAL 1 YEAR);"
+  },
+  {
+    "sql": "SELECT `name`, `price` FROM `products` WHERE `name` LIKE '%lap%' OR name LIKE 'a\\_b%'",
+    "typed": "SELECT name, price FROM products WHERE name LIKE '%lap%' OR name LIKE 'a\\\\_b%';"
+  },
+  {
+    "sql": "SELECT customers.name, orders.total FROM customers, orders WHERE customers.id = orders.customer_id",
+    "typed": "SELECT customers.name, orders.total FROM customers, orders WHERE customers.id = orders.customer_id;"
+  },
+  {
+    "sql": "SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products)",
+    "typed": "SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products);"
+  },
+  {
+    "sql": "SELECT name FROM products WHERE price > ALL (SELECT price FROM products WHERE stock = 0)",
+    "typed": "SELECT name FROM products WHERE price > ALL (SELECT price FROM products WHERE stock = 0);"
+  },
+  {
+    "sql": "SELECT price FROM products ORDER BY price DESC LIMIT 1, 1",
+    "typed": "SELECT price FROM products ORDER BY price DESC LIMIT 1, 1;"
+  },
+  {
+    "sql": "SELECT MAX(price) AS kedua FROM products WHERE price < (SELECT MAX(price) FROM products)",
+    "typed": "SELECT MAX(price) AS kedua FROM products WHERE price < (SELECT MAX(price) FROM products);"
+  },
+  {
+    "sql": "SELECT name FROM customers UNION SELECT name FROM products ORDER BY name LIMIT 20",
+    "typed": "SELECT name FROM customers UNION SELECT name FROM products ORDER BY name LIMIT 20;"
+  },
+  {
+    "sql": "(SELECT name, price FROM products ORDER BY price DESC LIMIT 1) UNION ALL (SELECT name, price FROM products ORDER BY price ASC LIMIT 1)",
+    "typed": "(SELECT name, price FROM products ORDER BY price DESC LIMIT 1) UNION ALL (SELECT name, price FROM products ORDER BY price ASC LIMIT 1);"
+  },
+  {
+    "sql": "SELECT GROUP_CONCAT(DISTINCT name ORDER BY name SEPARATOR ', ') FROM products",
+    "typed": "SELECT GROUP_CONCAT(DISTINCT name ORDER BY name SEPARATOR ', ') FROM products;"
+  },
+  {
+    "sql": "SELECT EXTRACT(YEAR FROM order_date) AS tahun, COUNT(*) FROM orders GROUP BY tahun",
+    "typed": "SELECT EXTRACT(YEAR FROM order_date) AS tahun, COUNT(*) FROM orders GROUP BY tahun;"
+  },
+  {
+    "sql": "SELECT TIMESTAMPDIFF(DAY, MIN(order_date), MAX(order_date)) AS hari FROM orders",
+    "typed": "SELECT TIMESTAMPDIFF(DAY, MIN(order_date), MAX(order_date)) AS hari FROM orders;"
+  },
+  {
+    "sql": "SELECT CAST(price AS DECIMAL(10,2)) AS harga, CONVERT(stock, CHAR) FROM products",
+    "typed": "SELECT CAST(price AS DECIMAL(10, 2)) AS harga, CONVERT(stock, CHAR) FROM products;"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE LOWER(TRIM(name)) = 'budi'",
+    "typed": "SELECT name FROM customers WHERE LOWER(TRIM(name)) = 'budi';"
+  },
+  {
+    "sql": "SELECT TRIM(LEADING '0' FROM name) FROM customers",
+    "typed": "SELECT TRIM(LEADING '0' FROM name) FROM customers;"
+  },
+  {
+    "sql": "SELECT order_date, total, SUM(total) OVER (ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS kumulatif FROM orders",
+    "typed": "SELECT order_date, total, SUM(total) OVER (ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS kumulatif FROM orders;"
+  },
+  {
+    "sql": "SELECT order_date, total, AVG(total) OVER (ORDER BY order_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS rata7 FROM orders",
+    "typed": "SELECT order_date, total, AVG(total) OVER (ORDER BY order_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS rata7 FROM orders;"
+  },
+  {
+    "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders",
+    "typed": "SELECT COUNT(DISTINCT customer_id) FROM orders;"
+  },
+  {
+    "sql": "SELECT COUNT(DISTINCT CASE WHEN status = 'paid' THEN customer_id END) AS pembeli FROM orders",
+    "typed": "SELECT COUNT(DISTINCT CASE WHEN status = 'paid' THEN customer_id END) AS pembeli FROM orders;"
+  },
+  {
+    "sql": "SELECT SUM(status = 'paid') AS lunas FROM orders",
+    "typed": "SELECT SUM(status = 'paid') AS lunas FROM orders;"
+  },
+  {
+    "sql": "SELECT IF(stock > 0, 'ada', 'habis') AS ketersediaan, COUNT(*) AS jumlah FROM products GROUP BY ketersediaan",
+    "typed": "SELECT IF(stock > 0, 'ada', 'habis') AS ketersediaan, COUNT(*) AS jumlah FROM products GROUP BY ketersediaan;"
+  },
+  {
+    "sql": "SELECT name FROM products WHERE (price, stock) IN ((10, 1), (20, 2))",
+    "typed": "SELECT name FROM products WHERE (price, stock) IN ((10, 1), (20, 2));"
+  },
+  {
+    "sql": "SELECT t.name, t.n FROM (SELECT c.name, COUNT(*) AS n FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name) AS t WHERE t.n > 2",
+    "typed": "SELECT t.name, t.n FROM (SELECT c.name, COUNT(*) AS n FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name) AS t WHERE t.n > 2;"
+  },
+  {
+    "sql": "SELECT x.a FROM (SELECT id FROM orders) AS x (a)",
+    "typed": "SELECT x.a FROM (SELECT id FROM orders) AS x (a);"
+  },
+  {
+    "sql": "WITH RECURSIVE n AS (SELECT 1 AS i UNION ALL SELECT i + 1 FROM n WHERE i < 12) SELECT i FROM n",
+    "typed": "WITH RECURSIVE n AS (SELECT 1 AS i UNION ALL SELECT i + 1 FROM n WHERE i < 12) SELECT i FROM n;"
+  },
+  {
+    "sql": "WITH RECURSIVE n (i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 12) SELECT n.i, COUNT(o.id) FROM n LEFT JOIN orders o ON MONTH(o.order_date) = n.i GROUP BY n.i",
+    "typed": "WITH RECURSIVE n (i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 12) SELECT n.i, COUNT(o.id) FROM n LEFT JOIN orders o ON MONTH(o.order_date) = n.i GROUP BY n.i;"
+  },
+  {
+    "sql": "WITH a AS (SELECT id, name FROM customers), b AS (SELECT customer_id, SUM(total) AS s FROM orders GROUP BY customer_id) SELECT a.name, b.s FROM a LEFT JOIN b ON b.customer_id = a.id ORDER BY b.s DESC",
+    "typed": "WITH a AS (SELECT id, name FROM customers), b AS (SELECT customer_id, SUM(total) AS s FROM orders GROUP BY customer_id) SELECT a.name, b.s FROM a LEFT JOIN b ON b.customer_id = a.id ORDER BY b.s DESC;"
+  },
+  {
+    "sql": "SELECT * FROM orders WHERE order_date BETWEEN '2026-12-01' AND LAST_DAY('2026-12-01') AND NOT status = 'cancelled'",
+    "typed": "SELECT * FROM orders WHERE order_date BETWEEN '2026-12-01' AND LAST_DAY('2026-12-01') AND NOT status = 'cancelled';"
+  },
+  {
+    "sql": "SELECT * FROM orders WHERE NOT (status = 'paid' OR total < 5) AND total IS NOT NULL",
+    "typed": "SELECT * FROM orders WHERE NOT (status = 'paid' OR total < 5) AND total IS NOT NULL;"
+  },
+  {
+    "sql": "SELECT COALESCE(NULLIF(status, ''), '-') FROM orders",
+    "typed": "SELECT COALESCE(NULLIF(status, ''), '-') FROM orders;"
+  },
+  {
+    "sql": "SELECT NOW(), CURRENT_DATE, CURRENT_TIMESTAMP",
+    "typed": "SELECT NOW(), CURRENT_DATE, CURRENT_TIMESTAMP;"
+  },
+  {
+    "sql": "SELECT shop.customers.name FROM shop.customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM shop.customers",
+    "typed": "SELECT name FROM shop.customers;"
+  },
+  {
+    "sql": "SELECT name FROM Customers C WHERE c.id = 1",
+    "typed": "SELECT name FROM customers C WHERE C.id = 1;"
+  },
+  {
+    "sql": "SELECT DISTINCT city FROM customers WHERE city IS NOT NULL ORDER BY city",
+    "typed": "SELECT DISTINCT city FROM customers WHERE city IS NOT NULL ORDER BY city;"
+  },
+  {
+    "sql": "SELECT name AS \"Nama Pelanggan\" FROM customers",
+    "typed": "SELECT name AS `Nama Pelanggan` FROM customers;"
+  },
+  {
+    "sql": "SELECT name AS 'Nama Pelanggan' FROM customers ORDER BY `Nama Pelanggan`",
+    "typed": "SELECT name AS `Nama Pelanggan` FROM customers ORDER BY `Nama Pelanggan`;"
+  },
+  {
+    "sql": "SELECT * FROM customers WHERE name = \"Budi's\"",
+    "typed": "SELECT * FROM customers WHERE name = 'Budi''s';"
+  },
+  {
+    "sql": "SELECT * FROM customers WHERE name = 'It''s; DROP TABLE x -- '",
+    "typed": "SELECT * FROM customers WHERE name = 'It''s; DROP TABLE x -- ';"
+  },
+  {
+    "sql": "SELECT name -- komentar\nFROM customers # lain\n WHERE id = 1 /* blok */",
+    "typed": "SELECT name FROM customers WHERE id = 1;"
+  },
+  {
+    "sql": "SELECT 5 - -3, 5--3",
+    "typed": "SELECT 5 - -3, 5 - -3;"
+  },
+  {
+    "sql": "SELECT -price FROM products WHERE -price < - 5",
+    "typed": "SELECT -price FROM products WHERE -price < -5;"
+  },
+  {
+    "sql": "SELECT price * -1 FROM products",
+    "typed": "SELECT price * -1 FROM products;"
+  },
+  {
+    "sql": "SELECT name FROM products WHERE price > 1e3 AND price < .5 OR price = 10.",
+    "typed": "SELECT name FROM products WHERE price > 1e3 AND price < .5 OR price = 10.;"
+  },
+  {
+    "sql": "SELECT city, AVG(total) AS total FROM customers JOIN orders ON orders.customer_id = customers.id GROUP BY city HAVING AVG(total) > 5",
+    "typed": "SELECT city, AVG(total) AS total FROM customers JOIN orders ON orders.customer_id = customers.id GROUP BY city HAVING AVG(total) > 5;"
+  },
+  {
+    "sql": "SELECT c.id FROM customers c JOIN orders o USING (id)",
+    "typed": "SELECT c.id FROM customers c JOIN orders o USING (id);"
+  },
+  {
+    "sql": "SELECT a.name FROM customers a CROSS JOIN customers b WHERE a.id < b.id",
+    "typed": "SELECT a.name FROM customers a CROSS JOIN customers b WHERE a.id < b.id;"
+  },
+  {
+    "sql": "SELECT name FROM products WHERE name REGEXP '^[A-M]' AND name NOT LIKE '%x%' ESCAPE '|'",
+    "typed": "SELECT name FROM products WHERE name REGEXP '^[A-M]' AND name NOT LIKE '%x%' ESCAPE '|';"
+  },
+  {
+    "sql": "SELECT YEARWEEK(order_date, 1) AS minggu, COUNT(*) FROM orders GROUP BY minggu",
+    "typed": "SELECT YEARWEEK(order_date, 1) AS minggu, COUNT(*) FROM orders GROUP BY minggu;"
+  },
+  {
+    "sql": "SELECT DATE(order_date) AS tgl, COUNT(*) AS n FROM orders WHERE order_date >= NOW() - INTERVAL 7 DAY GROUP BY tgl ORDER BY tgl",
+    "typed": "SELECT DATE(order_date) AS tgl, COUNT(*) AS n FROM orders WHERE order_date >= NOW() - INTERVAL 7 DAY GROUP BY tgl ORDER BY tgl;"
+  },
+  {
+    "sql": "SELECT * FROM orders ORDER BY RAND() LIMIT 5",
+    "typed": "SELECT * FROM orders ORDER BY RAND() LIMIT 5;"
+  },
+  {
+    "sql": "SELECT name, LAG(price) OVER (ORDER BY price) FROM products",
+    "typed": "SELECT name, LAG(price) OVER (ORDER BY price) FROM products;"
+  },
+  {
+    "sql": "SELECT o.id FROM orders o WHERE o.total > (SELECT AVG(o2.total) FROM orders o2 WHERE o2.customer_id = o.customer_id)",
+    "typed": "SELECT o.id FROM orders o WHERE o.total > (SELECT AVG(o2.total) FROM orders o2 WHERE o2.customer_id = o.customer_id);"
+  },
+  {
+    "sql": "SELECT * FROM customers WHERE id IN (1, 2, 3) AND city IN ('Jakarta')",
+    "typed": "SELECT * FROM customers WHERE id IN (1, 2, 3) AND city IN ('Jakarta');"
+  },
+  {
+    "sql": "SELECT 1 <=> NULL",
+    "typed": "SELECT 1 <=> NULL;"
+  },
+  {
+    "sql": "SELECT DATE(order_date) AS order_date, COUNT(*) AS n FROM orders GROUP BY DATE(order_date) ORDER BY order_date",
+    "typed": "SELECT DATE(order_date) AS order_date, COUNT(*) AS n FROM orders GROUP BY DATE(order_date) ORDER BY order_date;"
+  },
+  {
+    "sql": "SELECT customer_id, COUNT(*) AS id FROM orders GROUP BY customer_id HAVING id > 2",
+    "typed": "SELECT customer_id, COUNT(*) AS id FROM orders GROUP BY customer_id HAVING id > 2;"
+  },
+  {
+    "sql": "SELECT customer_id, AVG(total) AS total FROM orders GROUP BY customer_id HAVING total > 5 ORDER BY total DESC",
+    "typed": "SELECT customer_id, AVG(total) AS total FROM orders GROUP BY customer_id HAVING total > 5 ORDER BY total DESC;"
+  },
+  {
+    "sql": "SELECT c.*, o.total FROM customers c JOIN orders o ON o.customer_id = c.id",
+    "typed": "SELECT c.*, o.total FROM customers c JOIN orders o ON o.customer_id = c.id;"
+  },
+  {
+    "sql": "SELECT *, COUNT(*) OVER () AS n FROM products",
+    "typed": "SELECT *, COUNT(*) OVER () AS n FROM products;"
+  },
+  {
+    "sql": "SELECT r.name FROM (SELECT p.*, RANK() OVER (ORDER BY p.price DESC) AS urutan FROM products p) r WHERE r.urutan <= 3 AND r.stock > 0",
+    "typed": "SELECT r.name FROM (SELECT p.*, RANK() OVER (ORDER BY p.price DESC) AS urutan FROM products p) r WHERE r.urutan <= 3 AND r.stock > 0;"
+  },
+  {
+    "sql": "SELECT city, COUNT(*) AS n FROM customers GROUP BY city WITH ROLLUP",
+    "typed": "SELECT city, COUNT(*) AS n FROM customers GROUP BY city WITH ROLLUP;"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE city IS NULL OR city IN (SELECT city FROM customers GROUP BY city HAVING COUNT(*) > 1)",
+    "typed": "SELECT name FROM customers WHERE city IS NULL OR city IN (SELECT city FROM customers GROUP BY city HAVING COUNT(*) > 1);"
+  },
+  {
+    "sql": "SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products) * 2",
+    "typed": "SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products) * 2;"
+  },
+  {
+    "sql": "SELECT MONTH(order_date), SUM(CASE status WHEN 'paid' THEN total ELSE 0 END) FROM orders GROUP BY MONTH(order_date)",
+    "typed": "SELECT MONTH(order_date), SUM(CASE status WHEN 'paid' THEN total ELSE 0 END) FROM orders GROUP BY MONTH(order_date);"
+  },
+  {
+    "sql": "SELECT p.name FROM products p LEFT JOIN order_items oi ON oi.product_id = p.id WHERE oi.product_id IS NULL",
+    "typed": "SELECT p.name FROM products p LEFT JOIN order_items oi ON oi.product_id = p.id WHERE oi.product_id IS NULL;"
+  },
+  {
+    "sql": "SELECT name FROM products WHERE stock MOD 2 = 0 AND stock DIV 10 > 1 AND stock % 3 <> 1",
+    "typed": "SELECT name FROM products WHERE stock MOD 2 = 0 AND stock DIV 10 > 1 AND stock % 3 <> 1;"
+  },
+  {
+    "sql": "SELECT o.id, DATEDIFF(NOW(), o.order_date) AS umur FROM orders o WHERE o.status <> 'cancelled' ORDER BY umur DESC LIMIT 5",
+    "typed": "SELECT o.id, DATEDIFF(NOW(), o.order_date) AS umur FROM orders o WHERE o.status <> 'cancelled' ORDER BY umur DESC LIMIT 5;"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE name LIKE 'A%' EXCEPT SELECT name FROM customers WHERE city = 'Bogor'",
+    "typed": "SELECT name FROM customers WHERE name LIKE 'A%' EXCEPT SELECT name FROM customers WHERE city = 'Bogor';"
+  },
+  {
+    "sql": "SELECT order_date, SUM(total) FROM orders WHERE order_date >= DATE_FORMAT(CURDATE() - INTERVAL 1 MONTH, '%Y-%m-01') AND order_date < DATE_FORMAT(CURDATE(), '%Y-%m-01') GROUP BY order_date",
+    "typed": "SELECT order_date, SUM(total) FROM orders WHERE order_date >= DATE_FORMAT(CURDATE() - INTERVAL 1 MONTH, '%Y-%m-01') AND order_date < DATE_FORMAT(CURDATE(), '%Y-%m-01') GROUP BY order_date;"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE name = 'Ibu \uD83D\uDCA1 Sari'",
+    "typed": "SELECT name FROM customers WHERE name = 'Ibu \uD83D\uDCA1 Sari';"
+  },
+  {
+    "sql": "DROP TABLE customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "DELETE FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "UPDATE customers SET name = 'x'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "INSERT INTO customers (id) VALUES (1)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "REPLACE INTO customers (id) VALUES (1)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "TRUNCATE TABLE customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1; DROP TABLE customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1; SELECT 2",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1;; SELECT 2",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "WITH x AS (SELECT 1) DELETE FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "WITH x AS (SELECT id FROM customers) UPDATE customers SET name = 'x'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM customers INTO OUTFILE '/tmp/x'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * INTO OUTFILE '/tmp/x' FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name INTO DUMPFILE '/tmp/x' FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name INTO @x FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT @x := 1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT @@version",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT @@global.secure_file_priv",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SET @x = 1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM customers FOR UPDATE",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM customers FOR SHARE",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM customers LOCK IN SHARE MODE",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT SLEEP(10)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT BENCHMARK(1000000000, MD5('x'))",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT GET_LOCK('x', 10)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT LOAD_FILE('/etc/passwd')",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT sys_exec('id')",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT shop.hapus()",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT `SLEEP`(10)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT LAST_INSERT_ID(5)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM mysql.user",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM information_schema.tables",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM tables",
+    "error": "UnknownTable"
+  },
+  {
+    "sql": "SELECT password FROM customers",
+    "error": "UnknownColumn"
+  },
+  {
+    "sql": "SELECT c.password FROM customers c",
+    "error": "UnknownColumn"
+  },
+  {
+    "sql": "SELECT x.name FROM customers c",
+    "error": "UnknownTable"
+  },
+  {
+    "sql": "SELECT name FROM customers JOIN products ON products.id = customers.id",
+    "error": "AmbiguousColumn"
+  },
+  {
+    "sql": "SELECT * FROM customers JOIN orders",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM customers NATURAL JOIN orders",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM customers STRAIGHT_JOIN orders ON 1 = 1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT /*!50000 SLEEP(5), */ 1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1 /*! INTO OUTFILE '/tmp/x' */",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1 /*M! INTO OUTFILE '/tmp/x' */",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1 /* tidak ditutup",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 'tidak ditutup",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE name = 'a' 'b",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers \\G",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers \\! id",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "\\! id",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE name = 'a\nb'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name || ' ' || city FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name + ' ' + city FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT \"name\" FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers ORDER BY 'name'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name, COUNT(*) FROM customers GROUP BY 'name'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE city = NULL",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE city != NULL",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders ORDER BY total DESC LIMIT 5)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers ILIKE 'x'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name::text FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT TOP 10 name FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers FETCH FIRST 5 ROWS ONLY",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers LIMIT ALL",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers LIMIT -1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers LIMIT 5 PROCEDURE ANALYSE()",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers PARTITION (p0)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers USE INDEX (x)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM (SELECT id FROM customers)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM JSON_TABLE('[]', '$[*]' COLUMNS (a INT PATH '$')) AS t",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT * FROM customers c JOIN customers c ON 1 = 1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT total AS jumlah FROM orders WHERE jumlah > 5",
+    "error": "UnknownColumn"
+  },
+  {
+    "sql": "SELECT SUM(total) AS jumlah, jumlah * 2 FROM orders",
+    "error": "UnknownColumn"
+  },
+  {
+    "sql": "SELECT DATE_FORMAT(order_date, '%Y') AS order_date, COUNT(*) FROM orders GROUP BY order_date",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "TABLE customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "VALUES ROW(1, 2)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SHOW TABLES",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "DESCRIBE customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "EXPLAIN SELECT 1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "CALL hapus()",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "DO SLEEP(5)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "HANDLER customers OPEN",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "KILL 5",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SHUTDOWN",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "USE mysql",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SOURCE /tmp/x",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name, FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name customers",
+    "error": "UnknownColumn"
+  },
+  {
+    "sql": "SELECT (name FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name) FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id =",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id = 1 AND",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id NOT 5",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id IS 5",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT --5",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 5 - - -5",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT CASE END",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT CAST(name AS VARCHAR(5)) FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT CONVERT(name USING utf8mb4) FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 0x41",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT x'41'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT _utf8mb4'a'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT N'a'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1e",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1abc",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id = ?",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id = :id",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT {d '2026-01-01'}",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT VALUES(name) FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT USER()",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT ROW(1, 2)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name AS '' FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT NEXT VALUE FOR s",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name‮ FROM customers",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 'a​b'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT COUNT(o.*) FROM orders o",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT DATE(order_date) AS order_date FROM orders GROUP BY order_date, status",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers c WHERE c.* = 1",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN CASE WHEN 1 THEN 1 END",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id = 1 OR SLEEP(5)",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers WHERE id = (SELECT SLEEP(5))",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers ORDER BY (SELECT LOAD_FILE('/etc/passwd'))",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT (SELECT 1 INTO OUTFILE '/tmp/x')",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT 1 UNION SELECT 1 INTO OUTFILE '/tmp/x'",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM (SELECT name FROM customers FOR UPDATE) t",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT `name` FROM customers`; DROP TABLE customers; --`",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers DELIMITER //",
+    "error": "UnsafeSql"
+  },
+  {
+    "sql": "SELECT name FROM customers;\\! id",
+    "error": "UnsafeSql"
+  }
+]

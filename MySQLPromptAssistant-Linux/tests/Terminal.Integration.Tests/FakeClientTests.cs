@@ -49,7 +49,7 @@ public sealed class FakeClientTests(DisposableMySql server) : IClassFixture<Disp
         using var app = Launch("MariaDB [perusahaan]> ", "--", "--user=x", "dua kata", "$(id)");
         Assert.Contains("argumen: --user=x dua kata $(id)", app.Output); // passed as separate arguments, never through a shell
         app.Send(CtrlG);
-        app.Expect("asisten> ");
+        app.Expect("nlp ~> ");
         app.Send("tampilkan semua bagian" + Enter);
         app.ExpectLine("MariaDB [perusahaan]> SELECT * FROM bagian;");
         Thread.Sleep(600);
@@ -72,7 +72,7 @@ public sealed class FakeClientTests(DisposableMySql server) : IClassFixture<Disp
         app.Send(Enter);
         Thread.Sleep(300);
         app.Send(CtrlG);
-        app.Expect("asisten> ");
+        app.Expect("nlp ~> ");
     }
 
     [Fact]
@@ -106,7 +106,7 @@ public sealed class FakeClientTests(DisposableMySql server) : IClassFixture<Disp
         using (var app = Launch("toko/uji> ", "--prompt-pattern", @"\w+/\w+> ", "--shortcut", "ctrl-t"))
         {
             app.Send("\x14");
-            app.Expect("asisten> ");
+            app.Expect("nlp ~> ");
         }
     }
 }

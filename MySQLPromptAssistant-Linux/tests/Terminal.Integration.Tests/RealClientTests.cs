@@ -4,45 +4,8 @@ using MySQLPromptAssistant.Tests.Shared;
 
 namespace MySQLPromptAssistant.Terminal.Integration.Tests;
 
-/// <summary>The complete application with the genuine mysql client and a private server. Skipped when MySQL is not installed.</summary>
-public sealed class RealClientTests(DisposableMySql server) : IClassFixture<DisposableMySql>
+public sealed class RealClientTests(DisposableMySql server) : RealClient(server)
 {
-    private const string CtrlG = "\a", CtrlC = "\x03", CtrlD = "\x04", Escape = "\e", Enter = "\r";
-
-    private void RequireServer() => Assert.SkipWhen(server.SkipReason is not null, server.SkipReason ?? "");
-
-    private string[] Arguments => ["launch", $"--mysql-path={DisposableMySql.Client}", $"--db-socket={server.Socket}", "--db-user=uji", "--db-name=perusahaan"];
-
-    private AppSession Launch(ushort columns = 200)
-    {
-        RequireServer();
-        server.Execute("SET GLOBAL general_log = OFF; TRUNCATE mysql.general_log; SET GLOBAL log_output = 'TABLE'; SET GLOBAL general_log = ON;");
-        var app = new AppSession(AppSession.App, Arguments, columns);
-        LogIn(app);
-        return app;
-    }
-
-    private static void LogIn(AppSession app)
-    {
-        app.Expect("membaca skema");
-        app.Send(DisposableMySql.Password + Enter);
-        app.Expect("Skema perusahaan");
-        app.Expect("Enter password: ");
-        app.Send(DisposableMySql.Password + Enter);
-        app.Expect("mysql> ");
-    }
-
-    private static void Ask(AppSession app, string request)
-    {
-        app.Send(CtrlG);
-        app.Expect("asisten> ");
-        app.Send(request + Enter);
-    }
-
-    /// <summary>Statements the server has really received, according to its own log.</summary>
-    private int Executed(string fragment) => int.Parse(server.Execute(
-        $"SELECT COUNT(*) FROM mysql.general_log WHERE user_host LIKE 'uji%' AND CONVERT(argument USING utf8mb4) LIKE '%{fragment.Replace("'", "''")}%'"));
-
     [Fact]
     public void ClientRunsOnATerminalAndPassesOutputThrough()
     {
@@ -55,6 +18,41 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
         app.Expect("mysql> ");
         app.Send("SELECT CONCAT(CHAR(27 USING utf8mb4), '[31mmerah', CHAR(27 USING utf8mb4), '[0m') AS w;" + Enter);
         app.Expect("\e[31mmerah\e[0m");
+    }
+
+    /// <summary>What the user sees of mysql is what mysql itself shows: the same bytes, whichever mode is chosen.</summary>
+    [Fact]
+    public void TheClientLooksTheSameAsWithoutTheAssistant()
+    {
+        string Session(AppSession app)
+        {
+            app.Expect("Enter password: ");
+            app.Send(DisposableMySql.Password + Enter);
+            foreach (var line in new[] { "SELECT * FROM pegawai;", "SELECT gji FROM pegawai;", "SELECT 1", "  + 2 AS hasil;", "status", "USE kosong;" })
+            {
+                app.Expect("> ");
+                app.Send(line + Enter);
+            }
+            app.Expect("Database changed");
+            app.Expect("mysql> ");
+            app.Send("quit" + Enter);
+            Assert.Equal(0, app.WaitForExit());
+            var text = app.Output[app.Output.IndexOf("Enter password: ", StringComparison.Ordinal)..];
+            return Regex.Replace(text, @"\d+(\.\d+)? sec|(?<=[Cc]onnection id:?( is)?\s+)\d+|(?<=Uptime:|Questions:|Slow queries:|Opens:|Flush tables:|Open tables:|Queries per second avg:)[^:]*?(?=  |\r)", "N");
+        }
+
+        RequireServer();
+        using var plain = new AppSession(DisposableMySql.Client!, Arguments.Where(a => a.StartsWith("--db-")).Select(a => a.Replace("--db-name", "--database").Replace("--db-", "--")).Append("--password"));
+        var expected = Session(plain);
+        Assert.Contains("| Budi Santoso", expected);
+        foreach (var mode in new[] { "nlp", "gemini model-uji" })
+        {
+            using var app = new AppSession(AppSession.App, [.. Arguments, "--mode", mode], environment: new() { ["GEMINI_API_KEY"] = "kunci-palsu" });
+            app.Expect("membaca skema");
+            app.Send(DisposableMySql.Password + Enter);
+            app.Expect($"Mode {mode.Split(' ')[0]} aktif");
+            Assert.Equal(expected, Session(app));
+        }
     }
 
     [Fact]
@@ -83,7 +81,7 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
     {
         using var app = Launch();
         app.Send(CtrlG);
-        app.Expect("asisten> ");
+        app.Expect("nlp ~> ");
         app.Send("tampilkan pegawai yang kode bagiannya 77" + tail);
         app.ExpectLine("mysql> SELECT * FROM pegawai WHERE kode_bagian = 77;");
         Thread.Sleep(700);
@@ -146,7 +144,7 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
     {
         using var app = Launch();
         app.Send(CtrlG);
-        app.Expect("asisten> ");
+        app.Expect("nlp ~> ");
         app.Send("tampilkan pegaw");
         app.Expect("tampilkan pegaw");
         app.Send(Escape);
@@ -162,7 +160,7 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
     {
         using var app = Launch();
         app.Send(CtrlG);
-        app.Expect("asisten> ");
+        app.Expect("nlp ~> ");
         app.Send("tampilkan \e[A\e[D\eOBsemua bagian" + Enter);
         app.ExpectLine("mysql> SELECT * FROM bagian;");
     }
@@ -181,7 +179,7 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
         Thread.Sleep(300);
         app.Send(CtrlG);
         app.Expect(reason);
-        Assert.DoesNotContain("asisten> ", app.Output);
+        Assert.DoesNotContain("nlp ~> ", app.Output);
     }
 
     [Fact]
@@ -195,7 +193,7 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
         app.ExpectLine("mysql> DROP");
         app.Send(CtrlG);
         app.Expect("Baris input");
-        Assert.DoesNotContain("asisten> ", app.Output);
+        Assert.DoesNotContain("nlp ~> ", app.Output);
     }
 
     [Fact]
@@ -274,7 +272,7 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
     {
         using var app = Launch();
         app.Send(CtrlG);
-        app.Expect("asisten> ");
+        app.Expect("nlp ~> ");
         foreach (var (command, answer) in new[]
         {
             (":help", ":quit-assistant"), (":schema", "kode_bagian    INT -> bagian.kode_bagian"), (":history", "Belum ada query"),
@@ -284,7 +282,7 @@ public sealed class RealClientTests(DisposableMySql server) : IClassFixture<Disp
         {
             app.Send(command + Enter);
             app.Expect(answer);
-            app.Expect("asisten> ");
+            app.Expect("nlp ~> ");
         }
         app.Send(":quit-assistant" + Enter);
         app.ExpectLine("mysql> ");

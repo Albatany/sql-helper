@@ -3,7 +3,7 @@ using MySQLPromptAssistant.Cli.Commands;
 using MySQLPromptAssistant.Cli.Configuration;
 using MySQLPromptAssistant.LinuxTerminal.PromptDetection;
 using MySQLPromptAssistant.LinuxTerminal.PtyHost;
-using MySQLPromptAssistant.LinuxTerminal.TerminalInput;
+using MySQLPromptAssistant.PromptUi;
 using MySQLPromptAssistant.LinuxTerminal.TerminalOutput;
 
 namespace MySQLPromptAssistant.Terminal.Integration.Tests;
@@ -113,6 +113,14 @@ public class TerminalUnitTests
         Assert.EndsWith("akhir", line);
     }
 
+    [Fact]
+    public void SecretsAreShownAsAsterisks()
+    {
+        var e = new LineEditor("API key: ", masked: true);
+        e.Feed("kunci"u8, out _);
+        Assert.Equal(("kunci", "\r\e[KAPI key: *****"), (e.Text, e.Render(80)));
+    }
+
     // ---- command line and configuration ----
 
     private static LaunchOptions Parse(params string[] args) => LaunchOptions.Parse(args, new AppConfig());
@@ -138,6 +146,8 @@ public class TerminalUnitTests
     [InlineData("--", "-prahasia")]
     [InlineData("--", "--password=rahasia")]
     [InlineData("--db-password", "rahasia")]
+    [InlineData("--api-key", "rahasia")]
+    [InlineData("--openai-api-key=rahasia")]
     [InlineData("--db-port", "0")]
     [InlineData("--db-port", "70000")]
     [InlineData("--tls-mode", "apa")]
@@ -148,7 +158,7 @@ public class TerminalUnitTests
     public void BadArgumentsAreRejectedWithoutRepeatingSecrets(params string[] args)
     {
         var e = Assert.Throws<UsageException>(() => Parse(args));
-        Assert.DoesNotContain("rahasia", e.Message);
+        Assert.DoesNotContain("rahasia", e.Wording.Id + e.Wording.En);
     }
 
     [Fact]
@@ -161,8 +171,16 @@ public class TerminalUnitTests
             var options = LaunchOptions.Parse(["--db-user", "budi"], AppConfig.Load(path));
             Assert.Equal(("db.lokal", 3310u, "budi", "Ctrl+T"), (options.Connection.Host, options.Connection.Port, options.Connection.User, options.ShortcutName));
 
-            File.WriteAllText(path, """{ "password": "rahasia" }""");
-            Assert.DoesNotContain("rahasia", Assert.Throws<UsageException>(() => AppConfig.Load(path)).Message);
+            File.WriteAllText(path, """{ "mode": "claude", "models": { "claude": "claude-haiku-5-5" }, "customUrl": "https://contoh.id/v1" }""");
+            options = LaunchOptions.Parse(["--mode=ollama"], AppConfig.Load(path));
+            Assert.Equal(("ollama", "claude-haiku-5-5", "https://contoh.id/v1"), (options.Mode, options.Ai.Models["claude"], options.Ai.CustomUrl));
+
+            foreach (var name in new[] { "password", "apiKey", "openai" })
+            {
+                File.WriteAllText(path, $$"""{ "{{name}}": "rahasia" }""");
+                var wording = Assert.Throws<UsageException>(() => AppConfig.Load(path)).Wording;
+                Assert.DoesNotContain("rahasia", wording.Id + wording.En);
+            }
         }
         finally
         {

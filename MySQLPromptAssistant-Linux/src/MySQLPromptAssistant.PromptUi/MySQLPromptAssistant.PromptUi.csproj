@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../MySQLPromptAssistant.Ai/MySQLPromptAssistant.Ai.csproj" />
+    <ProjectReference Include="../MySQLPromptAssistant.Core/MySQLPromptAssistant.Core.csproj" />
+    <ProjectReference Include="../MySQLPromptAssistant.Database/MySQLPromptAssistant.Database.csproj" />
+  </ItemGroup>
+</Project>

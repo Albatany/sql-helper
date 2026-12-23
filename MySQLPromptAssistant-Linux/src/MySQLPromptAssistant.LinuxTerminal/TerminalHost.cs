@@ -3,26 +3,10 @@ using System.Runtime.InteropServices;
 using System.Text;
 using MySQLPromptAssistant.LinuxTerminal.PromptDetection;
 using MySQLPromptAssistant.LinuxTerminal.PtyHost;
-using MySQLPromptAssistant.LinuxTerminal.TerminalInput;
 using MySQLPromptAssistant.LinuxTerminal.TerminalState;
+using MySQLPromptAssistant.PromptUi;
 
 namespace MySQLPromptAssistant.LinuxTerminal;
-
-/// <param name="Text">Shown to the user.</param>
-/// <param name="Insert">SQL for the client's input line, without line breaks.</param>
-public sealed record AssistantAction(string Text, string? Insert = null, bool Close = false);
-
-public interface IAssistant
-{
-    string Opening();
-    AssistantAction Submit(string request);
-
-    /// <summary>The user changed the inserted SQL before running it.</summary>
-    void InsertedSqlEdited();
-
-    /// <summary>One line of client output. Called for every line, so it must be quick.</summary>
-    void ClientPrinted(string line);
-}
 
 public sealed record HostOptions(string HelperPath, string Client, IReadOnlyList<string> Arguments, byte Shortcut, string ShortcutName,
     IReadOnlyList<string> PromptPatterns, bool CtrlCClearsLine);
@@ -33,11 +17,16 @@ public sealed record HostOptions(string HelperPath, string Client, IReadOnlyList
 /// </summary>
 public sealed class TerminalHost
 {
-    private const byte CtrlC = 3, CtrlL = 0x0c, CtrlZ = 0x1a;
-    private const string AssistantPrompt = "asisten> ";
+    private const byte CtrlC = 3, CtrlG = 7, CtrlL = 0x0c, CtrlZ = 0x1a;
+
+    /// <summary>An answer that comes sooner than this needs no waiting message.</summary>
+    private const int WaitingMessageMilliseconds = 300;
 
     /// <summary>A second Enter this soon after the SQL appeared was meant for the assistant, not for running the SQL.</summary>
     private const int EnterGuardMilliseconds = 300;
+
+    /// <summary>Nobody can foresee when a model's answer appears, so an impatient Enter gets more time.</summary>
+    private const int EnterGuardAfterWaitMilliseconds = 1000;
 
     private abstract record Event;
     private sealed record Keys(byte[] Data) : Event;
@@ -55,11 +44,12 @@ public sealed class TerminalHost
     private readonly Tty _tty;
     private PtyProcess _pty = null!;
     private LineEditor? _editor;
+    private string? _progress;
     private PtyState? _state;
     private int? _exitCode;
     private bool _statusShown;
     private bool _sqlInserted;
-    private long _insertedAt;
+    private long _enterGuardEnds;
 
     public TerminalHost(HostOptions options, IAssistant assistant, Tty tty)
     {
@@ -140,7 +130,7 @@ public sealed class TerminalHost
             case Resized:
                 _pty.Resize(_tty.Size());
                 if (_editor is not null)
-                    Tty.Write(_editor.Render(_tty.Size().Columns));
+                    DrawInput();
                 break;
             case Resumed:
                 _tty.EnterRaw(); // the shell has set its own modes meanwhile
@@ -167,11 +157,11 @@ public sealed class TerminalHost
                         _exitCode = p.ExitCode;
                         break;
                     case PtyEventKind.StartFailed:
-                        Tty.Write($"{_options.Client} tidak bisa dijalankan: {Encoding.UTF8.GetString(p.Data)}\r\n");
+                        Tty.Write($"{_options.Client}: {_assistant.Say("tidak bisa dijalankan", "cannot be started")}: {Encoding.UTF8.GetString(p.Data)}\r\n");
                         _exitCode = p.ExitCode;
                         break;
                     case PtyEventKind.HelperLost:
-                        Tty.Write("\r\nProses terminal pembantu berhenti tiba-tiba.\r\n");
+                        Tty.Write($"\r\n{_assistant.Say("Proses terminal pembantu berhenti tiba-tiba.", "The terminal helper process stopped unexpectedly.")}\r\n");
                         _exitCode = 1;
                         break;
                 }
@@ -196,11 +186,11 @@ public sealed class TerminalHost
             {
                 var result = _editor.Feed(keys, out int used);
                 keys = keys[used..];
-                Tty.Write(_editor.Render(_tty.Size().Columns));
+                DrawInput();
                 if (result == EditorResult.Cancelled)
                     CloseAssistant();
                 else if (result == EditorResult.Submitted && Submit())
-                    return; // the rest of a paste must not reach the client, where a line break would run the SQL
+                    return;
                 continue;
             }
 
@@ -228,7 +218,7 @@ public sealed class TerminalHost
         if (keys.Length == 0)
             return;
         ClearStatus();
-        if (_sqlInserted && Environment.TickCount64 - _insertedAt < EnterGuardMilliseconds && keys.IndexOfAny((byte)'\r', (byte)'\n') >= 0)
+        if (_sqlInserted && Environment.TickCount64 < _enterGuardEnds && keys.IndexOfAny((byte)'\r', (byte)'\n') >= 0)
             return;
         if (_sqlInserted && keys[0] != CtrlL)
         {
@@ -285,31 +275,83 @@ public sealed class TerminalHost
             return;
         }
         ClearStatus();
-        _editor = new LineEditor(AssistantPrompt);
-        Tty.Write("\r\n" + Lines(_assistant.Opening()) + _editor.Render(_tty.Size().Columns));
+        _editor = new LineEditor(_assistant.Prompt);
+        Tty.Write("\r\n" + Lines(_assistant.Opening()));
+        DrawInput();
     }
 
-    /// <returns>True when SQL was typed into the client.</returns>
+    private void DrawInput()
+    {
+        int columns = _tty.Size().Columns;
+        Tty.Write(_progress is null ? _editor!.Render(columns) : "\r\e[K" + _progress[..Math.Min(_progress.Length, Math.Max(1, columns - 1))]);
+    }
+
+    /// <returns>
+    /// True when the rest of a paste must be dropped: SQL is on the client's input line, where a line break would run it,
+    /// or the answer took so long that the text is no longer an answer to what is on the screen.
+    /// </returns>
     private bool Submit()
     {
-        var request = _editor!.Text;
+        var (line, secret) = (_editor!.Text, _editor.Masked);
         Tty.Write("\r\n");
-        var action = request.Trim().Length == 0 ? new AssistantAction("") : _assistant.Submit(request);
+        var action = new AssistantAction("");
+        bool waited = false;
+        if (line.Trim().Length > 0)
+        {
+            using var cancel = new CancellationTokenSource();
+            var answer = _assistant.SubmitAsync(line, secret, cancel.Token);
+            if (!answer.IsCompleted)
+            {
+                waited = true;
+                WaitFor(answer, cancel);
+                if (_exitCode is not null)
+                    return true;
+            }
+            action = answer.GetAwaiter().GetResult();
+        }
         Tty.Write(Lines(action.Text));
         if (action.Insert is not null)
-            return Insert(action.Insert);
+            return Insert(action.Insert, waited ? EnterGuardAfterWaitMilliseconds : EnterGuardMilliseconds) || waited;
         if (action.Close)
             CloseAssistant(newLine: false);
         else
         {
-            _editor = new LineEditor(AssistantPrompt);
-            Tty.Write(_editor.Render(_tty.Size().Columns));
+            _editor = new LineEditor(action.AskSecret ?? _assistant.Prompt, masked: action.AskSecret is not null);
+            DrawInput();
         }
-        return false;
+        return waited;
+    }
+
+    /// <summary>Waits for an AI model. The client, the window size and signals are served meanwhile; keys are dropped, except the ones that give up.</summary>
+    private void WaitFor(Task answer, CancellationTokenSource cancel)
+    {
+        long start = Environment.TickCount64;
+        while (!answer.IsCompleted && _exitCode is null)
+        {
+            if (_events.TryTake(out var e, 100))
+            {
+                if (e is not Keys k)
+                    Handle(e);
+                else if (k.Data[^1] == 0x1b || k.Data.AsSpan().IndexOfAny(CtrlC, CtrlG) >= 0)
+                    cancel.Cancel();
+            }
+            long waited = Environment.TickCount64 - start;
+            var text = _assistant.Say($"Menunggu jawaban, {waited / 1000} detik. Esc untuk batal.", $"Waiting for the answer, {waited / 1000} s. Esc to cancel.");
+            if (waited >= WaitingMessageMilliseconds && text != _progress && _editor is not null)
+            {
+                _progress = text;
+                DrawInput();
+            }
+        }
+        if (_exitCode is not null)
+            cancel.Cancel();
+        else if (_progress is not null)
+            Tty.Write("\r\e[K");
+        _progress = null;
     }
 
     /// <summary>Types the SQL into the client. No Enter is sent, and text that could act as a key is refused.</summary>
-    private bool Insert(string sql)
+    private bool Insert(string sql, int enterGuard)
     {
         if (sql.Any(char.IsControl))
             throw new InvalidOperationException("SQL for the input line must not contain control characters");
@@ -317,14 +359,15 @@ public sealed class TerminalHost
         CloseAssistant(newLine: false);
         if (!quiet || CheckPrompt() != Refusal.None)
         {
-            Tty.Write(Lines("\nKlien berubah selama asisten terbuka, jadi SQL tidak disisipkan. Salin manual bila perlu:\n" + sql));
+            Tty.Write(Lines("\n" + _assistant.Say("Klien berubah selama asisten terbuka, jadi SQL tidak disisipkan. Salin manual bila perlu:",
+                "The client changed while the assistant was open, so the SQL is not typed in. Copy it by hand if you need it:") + "\n" + sql));
             Tty.Write(_prompt.Output.Line);
             return false;
         }
         _heldKeys.Clear();
         _prompt.SqlInserted();
         _sqlInserted = true;
-        _insertedAt = Environment.TickCount64;
+        _enterGuardEnds = Environment.TickCount64 + enterGuard;
         _pty.Write(Encoding.UTF8.GetBytes(sql));
         return true;
     }
@@ -349,13 +392,13 @@ public sealed class TerminalHost
     /// </summary>
     private void ShowStatus(Refusal refusal)
     {
-        string reset = _options.CtrlCClearsLine ? "Tekan Ctrl+C" : @"Ketik \c lalu Enter";
+        var (reset, resetEn) = _options.CtrlCClearsLine ? ("Tekan Ctrl+C", "Press Ctrl+C") : (@"Ketik \c lalu Enter", @"Type \c and Enter");
         string message = refusal switch
         {
-            Refusal.Busy => "Klien sedang sibuk atau meminta kata sandi. Tunggu prompt muncul.",
-            Refusal.UnfinishedStatement => $"SQL sebelumnya belum selesai. {reset}, lalu {_options.ShortcutName}.",
-            Refusal.NotEmpty => $"Baris input mungkin berisi teks. {reset}, lalu {_options.ShortcutName}.",
-            _ => "Prompt ini tidak dikenali. Lihat --prompt-pattern di panduan.",
+            Refusal.Busy => _assistant.Say("Klien sedang sibuk atau meminta kata sandi. Tunggu prompt muncul.", "The client is busy or asks for a password. Wait for its prompt."),
+            Refusal.UnfinishedStatement => _assistant.Say($"SQL sebelumnya belum selesai. {reset}, lalu {_options.ShortcutName}.", $"The SQL before this is unfinished. {resetEn}, then {_options.ShortcutName}."),
+            Refusal.NotEmpty => _assistant.Say($"Baris input mungkin berisi teks. {reset}, lalu {_options.ShortcutName}.", $"The input line may contain text. {resetEn}, then {_options.ShortcutName}."),
+            _ => _assistant.Say("Prompt ini tidak dikenali. Lihat --prompt-pattern di panduan.", "This prompt is not recognised. See --prompt-pattern in the guide."),
         };
         ClearStatus();
         if (Environment.GetEnvironmentVariable("TERM") is null or "" or "dumb" || _prompt.Output.AlternateScreen)

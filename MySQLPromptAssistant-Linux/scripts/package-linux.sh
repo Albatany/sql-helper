@@ -29,7 +29,11 @@ cp docs/PORTABLE_README.md "$portable_dir/README.md"
 cp docs/USER_GUIDE.md "$portable_dir"
 cp "$DOTNET_ROOT/ThirdPartyNotices.txt" "$portable_dir/DOTNET-THIRD-PARTY-NOTICES.txt"
 
+license=LICENSE
+if [[ -e ../.git ]]; then license=../LICENSE; fi # in the repository it stands one folder up
+
 for dir in "$source_dir" "$portable_dir"; do
+  if [[ -f $license ]]; then cp "$license" "$dir"; fi
   (cd "$dir" && find . -type f ! -name SHA256SUMS.txt -printf '%P\0' | sort -z | xargs -0 sha256sum > "$staging/sums" && mv "$staging/sums" SHA256SUMS.txt)
 done
 

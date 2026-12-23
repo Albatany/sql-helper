@@ -1,0 +1,16 @@
+{
+  "name": "market",
+  "tables": {
+    "customers": ["id int pk", "full_name varchar", "city varchar", "created_at datetime", "is_active tinyint(1)"],
+    "orders": ["id int pk", "customer_id int", "ordered_at datetime", "shipped_at datetime null", "status enum('new','paid','shipped','cancelled')", "total_amount decimal"],
+    "reviews": ["id int pk", "customer_id int", "product_id int", "rating int", "comment text", "created_at datetime"],
+    "products": ["id int pk", "title varchar", "price decimal", "discount decimal", "stock_quantity int", "category_id int", "created_at datetime"],
+    "categories": ["id int pk", "name varchar"]
+  },
+  "foreignKeys": [
+    "fk1: orders(customer_id) -> customers(id)",
+    "fk2: reviews(customer_id) -> customers(id)",
+    "fk3: reviews(product_id) -> products(id)",
+    "fk4: products(category_id) -> categories(id)"
+  ]
+}

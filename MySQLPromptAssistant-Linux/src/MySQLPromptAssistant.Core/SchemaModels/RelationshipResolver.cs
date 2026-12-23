@@ -13,7 +13,7 @@ public static class RelationshipResolver
         {
             if (joined.Contains(target))
                 continue;
-            foreach (var (key, next) in ShortestPath(schema, joined, target))
+            foreach (var (key, next) in Path(schema, joined, target))
             {
                 joins.Add(new(typeOf(target), new(next), OnClause(key, next)));
                 joined.Add(next);
@@ -31,7 +31,8 @@ public static class RelationshipResolver
             return key.ReferencedTable == joinedTable ? (child, parent) : (parent, child);
         })];
 
-    private static List<(ForeignKey Key, string Next)> ShortestPath(DatabaseSchema schema, List<string> from, string target)
+    /// <summary>The shortest way from one of the tables to the target. It must be the only one of its length.</summary>
+    public static List<(ForeignKey Key, string Next)> Path(DatabaseSchema schema, IReadOnlyList<string> from, string target)
     {
         var paths = from.Select(t => (Last: t, Steps: new List<(ForeignKey, string)>())).ToList();
         var seen = new HashSet<string>(from);
@@ -47,16 +48,20 @@ public static class RelationshipResolver
                 return found[0].Steps;
             if (found.Count > 1)
             {
-                var options = found.Select(p => string.Join(", ", p.Steps.Select(s => Describe(s.Item1))));
-                throw new RequestException(DiagnosticCode.AmbiguousRelationship,
-                    $"Ada lebih dari satu relasi antara {from[0]} dan {target}: {string.Join(" atau ", options)}. JOIN ini harus ditulis manual.");
+                throw Ambiguous(from[0], target, found.Select(p => p.Steps.Select(s => s.Item1)));
             }
             seen.UnionWith(paths.Select(p => p.Last));
         }
         throw new RequestException(DiagnosticCode.NoRelationship,
-            $"Tidak ada foreign key yang menghubungkan tabel {from[0]} dan {target}, jadi syarat JOIN tidak bisa ditentukan.");
+            $"Tidak ada foreign key yang menghubungkan tabel {from[0]} dan {target}, jadi syarat JOIN tidak bisa ditentukan.",
+            $"No foreign key links the tables {from[0]} and {target}, so the JOIN condition is unknown.");
     }
 
-    private static string Describe(ForeignKey key) =>
-        string.Join(" dan ", key.Columns.Select(c => $"{key.Table}.{c.Column} = {key.ReferencedTable}.{c.Referenced}"));
+    public static RequestException Ambiguous(string first, string second, IEnumerable<IEnumerable<ForeignKey>> paths)
+    {
+        var options = paths.Select(p => string.Join(" + ", p.SelectMany(k => k.Columns.Select(c => $"{k.Table}.{c.Column} = {k.ReferencedTable}.{c.Referenced}")))).ToList();
+        return new(DiagnosticCode.AmbiguousRelationship,
+            $"Ada lebih dari satu relasi antara {first} dan {second}: {string.Join(" atau ", options)}. JOIN ini harus ditulis manual.",
+            $"There is more than one relationship between {first} and {second}: {string.Join(" or ", options)}. Write this JOIN by hand.");
+    }
 }

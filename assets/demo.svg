@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 546" width="780" height="546" role="img" aria-labelledby="t d">
+<title id="t">Demo MySQL Prompt Assistant</title>
+<desc id="d">Rekaman terminal: Ctrl+G membuka asisten di dalam klien mysql, permintaan "3 produk termahal yang stoknya di bawah 20" menjadi SELECT yang diketikkan di baris mysql, lalu pengguna menekan Enter untuk menjalankannya.</desc>
+<style>.a text{font:14.3px ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;fill:#DCE3F5;white-space:pre}.b text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+.a>*,.b>*{visibility:hidden}.s.s{visibility:visible}
+@media (prefers-reduced-motion:no-preference){.s.s{visibility:hidden}.a>*,.b>*{animation-duration:26.3s;animation-timing-function:step-end;animation-iteration-count:infinite}
+.a .k1,.b .k1{animation-name:k1}
+.a .k2,.b .k2{animation-name:k2}
+.a .k6,.b .k6{animation-name:k6}
+.a .k9,.b .k9{animation-name:k9}
+.a .k11,.b .k11{animation-name:k11}
+.a .k15,.b .k15{animation-name:k15}
+.a .k22,.b .k22{animation-name:k22}
+.a .k30,.b .k30{animation-name:k30}
+.a .k35,.b .k35{animation-name:k35}
+.a .k40,.b .k40{animation-name:k40}
+.a .k46,.b .k46{animation-name:k46}
+.a .k47,.b .k47{animation-name:k47}
+.a .k48,.b .k48{animation-name:k48}
+.a .k49,.b .k49{animation-name:k49}
+.a .k55,.b .k55{animation-name:k55}
+.a .k59,.b .k59{animation-name:k59}
+.a .k68,.b .k68{animation-name:k68}
+.a .k72,.b .k72{animation-name:k72}
+.a .k74,.b .k74{animation-name:k74}
+.a .k85,.b .k85{animation-name:k85}
+.a .k97,.b .k97{animation-name:k97}
+.a .k125,.b .k125{animation-name:k125}
+.a .k130,.b .k130{animation-name:k130}
+.a .k153,.b .k153{animation-name:k153}
+.a .k174,.b .k174{animation-name:k174}
+.a .k231,.b .k231{animation-name:k231}
+.a .k279,.b .k279{animation-name:k279}}
+@keyframes k1{0%{visibility:visible}0.17%{visibility:hidden}}
+@keyframes k2{0%{visibility:visible}0.36%{visibility:hidden}}
+@keyframes k6{0%{visibility:visible}1.12%{visibility:hidden}}
+@keyframes k9{0%{visibility:visible}1.69%{visibility:hidden}}
+@keyframes k11{0%{visibility:visible}2.07%{visibility:hidden}}
+@keyframes k15{0%{visibility:visible}2.83%{visibility:hidden}}
+@keyframes k22{0%{visibility:visible}4.16%{visibility:hidden}}
+@keyframes k30{0%{visibility:visible}5.68%{visibility:hidden}}
+@keyframes k35{0%{visibility:visible}6.63%{visibility:hidden}}
+@keyframes k40{0%{visibility:visible}7.58%{visibility:hidden}}
+@keyframes k46{0%{visibility:visible}8.73%{visibility:hidden}}
+@keyframes k47{0%{visibility:visible}8.92%{visibility:hidden}}
+@keyframes k48{0%{visibility:visible}9.11%{visibility:hidden}}
+@keyframes k49{0%{visibility:visible}9.30%{visibility:hidden}}
+@keyframes k55{0%{visibility:visible}10.44%{visibility:hidden}}
+@keyframes k59{0%{visibility:visible}11.20%{visibility:hidden}}
+@keyframes k68{0%{visibility:visible}12.91%{visibility:hidden}}
+@keyframes k72{0%{visibility:visible}13.67%{visibility:hidden}}
+@keyframes k74{0%{visibility:visible}14.05%{visibility:hidden}}
+@keyframes k85{0%{visibility:visible}16.14%{visibility:hidden}}
+@keyframes k97{0%{visibility:visible}18.42%{visibility:hidden}}
+@keyframes k125{0%{visibility:visible}23.74%{visibility:hidden}}
+@keyframes k130{0%{visibility:visible}24.69%{visibility:hidden}}
+@keyframes k153{0%{visibility:visible}29.07%{visibility:hidden}}
+@keyframes k174{0%{visibility:visible}33.06%{visibility:hidden}}
+@keyframes k231{0%{visibility:visible}43.90%{visibility:hidden}}
+@keyframes k279{0%{visibility:visible}53.02%{visibility:hidden}}</style>
+<rect width="780" height="546" rx="10" fill="#141C33"/>
+<path d="M0 488H780V536a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" fill="#22305A"/>
+<g class="a" xml:space="preserve">
+<text class="k279 s" x="20.0" y="30" textLength="51.6">mysql&gt;</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="30" textLength="68.8">LIMIT 3;</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="30" textLength="619.2">mysql&gt; SELECT * FROM produk WHERE stok &lt; 20 ORDER BY harga DESC LIMIT 3;</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="30" textLength="636.4">|         3 | Monitor 27 inci | 3200000.00 |    7 |            4 |     1 |</text>
+<text class="k68" style="animation-delay:-3.4s" x="37.2" y="30" textLength="533.2">openai   gpt-6.3-astra          belum ada key (OPENAI_API_KEY)</text>
+<text class="k231 s" style="animation-delay:-23.9s" x="20.0" y="49" textLength="662.2">Tulis permintaan lalu Enter. :help untuk bantuan, Esc untuk kembali ke mysql.</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="49" textLength="619.2">mysql&gt; SELECT * FROM produk WHERE stok &lt; 20 ORDER BY harga DESC LIMIT 3;</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="49" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="49" textLength="636.4">|         5 | Kursi Kerja     | 2100000.00 |    9 |            3 |     1 |</text>
+<text class="k68" style="animation-delay:-3.4s" x="37.2" y="49" textLength="533.2">gemini   gemini-flash-latest    belum ada key (GEMINI_API_KEY)</text>
+<text class="k22" style="animation-delay:-23.9s" x="20.0" y="68" textLength="51.6">nlp ~&gt;</text>
+<text class="k2" style="animation-delay:-22.8s" x="20.0" y="68" textLength="68.8">nlp ~&gt; 3</text>
+<text class="k1" style="animation-delay:-22.7s" x="20.0" y="68" textLength="86.0">nlp ~&gt; 3 p</text>
+<text class="k1" style="animation-delay:-22.65s" x="20.0" y="68" textLength="103.2">nlp ~&gt; 3 pro</text>
+<text class="k1" style="animation-delay:-22.6s" x="20.0" y="68" textLength="111.8">nlp ~&gt; 3 prod</text>
+<text class="k1" style="animation-delay:-22.55s" x="20.0" y="68" textLength="120.4">nlp ~&gt; 3 produ</text>
+<text class="k2" style="animation-delay:-22.5s" x="20.0" y="68" textLength="129.0">nlp ~&gt; 3 produk</text>
+<text class="k1" style="animation-delay:-22.4s" x="20.0" y="68" textLength="146.2">nlp ~&gt; 3 produk t</text>
+<text class="k1" style="animation-delay:-22.35s" x="20.0" y="68" textLength="163.4">nlp ~&gt; 3 produk ter</text>
+<text class="k1" style="animation-delay:-22.3s" x="20.0" y="68" textLength="172.0">nlp ~&gt; 3 produk term</text>
+<text class="k1" style="animation-delay:-22.25s" x="20.0" y="68" textLength="180.6">nlp ~&gt; 3 produk terma</text>
+<text class="k1" style="animation-delay:-22.2s" x="20.0" y="68" textLength="189.2">nlp ~&gt; 3 produk termah</text>
+<text class="k1" style="animation-delay:-22.15s" x="20.0" y="68" textLength="197.8">nlp ~&gt; 3 produk termaha</text>
+<text class="k1" style="animation-delay:-22.1s" x="20.0" y="68" textLength="206.4">nlp ~&gt; 3 produk termahal</text>
+<text class="k1" style="animation-delay:-22.05s" x="20.0" y="68" textLength="223.6">nlp ~&gt; 3 produk termahal y</text>
+<text class="k1" style="animation-delay:-22s" x="20.0" y="68" textLength="232.2">nlp ~&gt; 3 produk termahal ya</text>
+<text class="k1" style="animation-delay:-21.95s" x="20.0" y="68" textLength="240.8">nlp ~&gt; 3 produk termahal yan</text>
+<text class="k2" style="animation-delay:-21.9s" x="20.0" y="68" textLength="249.4">nlp ~&gt; 3 produk termahal yang</text>
+<text class="k1" style="animation-delay:-21.8s" x="20.0" y="68" textLength="275.2">nlp ~&gt; 3 produk termahal yang st</text>
+<text class="k1" style="animation-delay:-21.75s" x="20.0" y="68" textLength="283.8">nlp ~&gt; 3 produk termahal yang sto</text>
+<text class="k1" style="animation-delay:-21.7s" x="20.0" y="68" textLength="292.4">nlp ~&gt; 3 produk termahal yang stok</text>
+<text class="k1" style="animation-delay:-21.65s" x="20.0" y="68" textLength="301.0">nlp ~&gt; 3 produk termahal yang stokn</text>
+<text class="k1" style="animation-delay:-21.6s" x="20.0" y="68" textLength="309.6">nlp ~&gt; 3 produk termahal yang stokny</text>
+<text class="k1" style="animation-delay:-21.55s" x="20.0" y="68" textLength="318.2">nlp ~&gt; 3 produk termahal yang stoknya</text>
+<text class="k1" style="animation-delay:-21.5s" x="20.0" y="68" textLength="335.4">nlp ~&gt; 3 produk termahal yang stoknya d</text>
+<text class="k2" style="animation-delay:-21.45s" x="20.0" y="68" textLength="344.0">nlp ~&gt; 3 produk termahal yang stoknya di</text>
+<text class="k1" style="animation-delay:-21.35s" x="20.0" y="68" textLength="361.2">nlp ~&gt; 3 produk termahal yang stoknya di b</text>
+<text class="k1" style="animation-delay:-21.3s" x="20.0" y="68" textLength="369.8">nlp ~&gt; 3 produk termahal yang stoknya di ba</text>
+<text class="k1" style="animation-delay:-21.25s" x="20.0" y="68" textLength="387.0">nlp ~&gt; 3 produk termahal yang stoknya di bawa</text>
+<text class="k2" style="animation-delay:-21.2s" x="20.0" y="68" textLength="395.6">nlp ~&gt; 3 produk termahal yang stoknya di bawah</text>
+<text class="k1" style="animation-delay:-21.1s" x="20.0" y="68" textLength="412.8">nlp ~&gt; 3 produk termahal yang stoknya di bawah 2</text>
+<text class="k174 s" style="animation-delay:-21.05s" x="20.0" y="68" textLength="421.4">nlp ~&gt; 3 produk termahal yang stoknya di bawah 20</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="68" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="68" textLength="636.4">| id_produk | nama            | harga      | stok | stok_minimum | aktif |</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="68" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k68" style="animation-delay:-3.4s" x="37.2" y="68" textLength="559.0">claude   claude-opus-5-6        belum ada key (ANTHROPIC_API_KEY)</text>
+<text class="k153 s" style="animation-delay:-20s" x="20.0" y="87" textLength="68.8">SELECT *</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="87" textLength="636.4">| id_produk | nama            | harga      | stok | stok_minimum | aktif |</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="87" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="87" textLength="206.4">3 rows in set (0.00 sec)</text>
+<text class="k68" style="animation-delay:-3.4s" x="37.2" y="87" textLength="619.2">custom   layanan lain berformat OpenAI, lewat "customUrl" di config.json</text>
+<text class="k153 s" style="animation-delay:-20s" x="20.0" y="106" textLength="94.6">FROM produk</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="106" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="106" textLength="636.4">|         1 | Laptop Ringan   | 9500000.00 |   12 |            5 |     1 |</text>
+<text class="k68" style="animation-delay:-3.4s" x="37.2" y="106" textLength="404.2">ollama   model AI di komputer ini, lewat Ollama</text>
+<text class="k153 s" style="animation-delay:-20s" x="20.0" y="125" textLength="129.0">WHERE stok &lt; 20</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="125" textLength="636.4">|         1 | Laptop Ringan   | 9500000.00 |   12 |            5 |     1 |</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="125" textLength="636.4">|         3 | Monitor 27 inci | 3200000.00 |    7 |            4 |     1 |</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="125" textLength="51.6">mysql&gt;</text>
+<text class="k153 s" style="animation-delay:-20s" x="20.0" y="144" textLength="163.4">ORDER BY harga DESC</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="144" textLength="636.4">|         3 | Monitor 27 inci | 3200000.00 |    7 |            4 |     1 |</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="144" textLength="636.4">|         5 | Kursi Kerja     | 2100000.00 |    9 |            3 |     1 |</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="144" textLength="103.2">nlp ~&gt; :mode</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="144" textLength="679.4">Ganti dengan :mode NAMA atau :mode NAMA MODEL. Key yang belum ada akan ditanya.</text>
+<text class="k153 s" style="animation-delay:-20s" x="20.0" y="163" textLength="68.8">LIMIT 3;</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="163" textLength="636.4">|         5 | Kursi Kerja     | 2100000.00 |    9 |            3 |     1 |</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="163" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="163" textLength="154.8">Mode sekarang: nlp</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="163" textLength="258.0">nlp ~&gt; only the name and price</text>
+<text class="k153 s" style="animation-delay:-20s" x="20.0" y="182" textLength="619.2">mysql&gt; SELECT * FROM produk WHERE stok &lt; 20 ORDER BY harga DESC LIMIT 3;</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="182" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="182" textLength="206.4">3 rows in set (0.00 sec)</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="182" textLength="154.8">SELECT nama, harga</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="201" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="201" textLength="206.4">3 rows in set (0.00 sec)</text>
+<text class="k48" style="animation-delay:-5.8s" x="37.2" y="201" textLength="490.2">nlp      tata bahasa bawaan, tanpa internet dan tanpa key</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="201" textLength="94.6">FROM produk</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="220" textLength="636.4">| id_produk | nama            | harga      | stok | stok_minimum | aktif |</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="220" textLength="51.6">mysql&gt;</text>
+<text class="k48" style="animation-delay:-5.8s" x="37.2" y="220" textLength="533.2">openai   gpt-6.3-astra          belum ada key (OPENAI_API_KEY)</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="220" textLength="129.0">WHERE stok &lt; 20</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="239" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="239" textLength="51.6">mysql&gt;</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="239" textLength="103.2">nlp ~&gt; :mode</text>
+<text class="k48" style="animation-delay:-5.8s" x="37.2" y="239" textLength="533.2">gemini   gemini-flash-latest    belum ada key (GEMINI_API_KEY)</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="239" textLength="163.4">ORDER BY harga DESC</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="258" textLength="636.4">|         1 | Laptop Ringan   | 9500000.00 |   12 |            5 |     1 |</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="258" textLength="103.2">nlp ~&gt; :mode</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="258" textLength="154.8">Mode sekarang: nlp</text>
+<text class="k48" style="animation-delay:-5.8s" x="37.2" y="258" textLength="559.0">claude   claude-opus-5-6        belum ada key (ANTHROPIC_API_KEY)</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="258" textLength="68.8">LIMIT 3;</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="277" textLength="636.4">|         3 | Monitor 27 inci | 3200000.00 |    7 |            4 |     1 |</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="277" textLength="154.8">Mode sekarang: nlp</text>
+<text class="k48" style="animation-delay:-5.8s" x="37.2" y="277" textLength="619.2">custom   layanan lain berformat OpenAI, lewat "customUrl" di config.json</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="277" textLength="705.2">mysql&gt; SELECT nama, harga FROM produk WHERE stok &lt; 20 ORDER BY harga DESC LIMIT 3;</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="296" textLength="636.4">|         5 | Kursi Kerja     | 2100000.00 |    9 |            3 |     1 |</text>
+<text class="k1" style="animation-delay:-5.85s" x="37.2" y="296" textLength="490.2">nlp      tata bahasa bawaan, tanpa internet dan tanpa key</text>
+<text class="k48" style="animation-delay:-5.8s" x="37.2" y="296" textLength="404.2">ollama   model AI di komputer ini, lewat Ollama</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="296" textLength="275.2">+-----------------+------------+</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="315" textLength="636.4">+-----------+-----------------+------------+------+--------------+-------+</text>
+<text class="k130" style="animation-delay:-12.35s" x="37.2" y="315" textLength="490.2">nlp      tata bahasa bawaan, tanpa internet dan tanpa key</text>
+<text class="k1" style="animation-delay:-5.85s" x="37.2" y="315" textLength="533.2">openai   gpt-6.3-astra          belum ada key (OPENAI_API_KEY)</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="315" textLength="275.2">| nama            | harga      |</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="334" textLength="206.4">3 rows in set (0.00 sec)</text>
+<text class="k130" style="animation-delay:-12.35s" x="37.2" y="334" textLength="533.2">openai   gpt-6.3-astra          belum ada key (OPENAI_API_KEY)</text>
+<text class="k1" style="animation-delay:-5.85s" x="37.2" y="334" textLength="533.2">gemini   gemini-flash-latest    belum ada key (GEMINI_API_KEY)</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="334" textLength="679.4">Ganti dengan :mode NAMA atau :mode NAMA MODEL. Key yang belum ada akan ditanya.</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="334" textLength="275.2">+-----------------+------------+</text>
+<text class="k130" style="animation-delay:-12.35s" x="37.2" y="353" textLength="533.2">gemini   gemini-flash-latest    belum ada key (GEMINI_API_KEY)</text>
+<text class="k1" style="animation-delay:-5.85s" x="37.2" y="353" textLength="559.0">claude   claude-opus-5-6        belum ada key (ANTHROPIC_API_KEY)</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="353" textLength="258.0">nlp ~&gt; only the name and price</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="353" textLength="275.2">| Laptop Ringan   | 9500000.00 |</text>
+<text class="k85" style="animation-delay:-16.6s" x="20.0" y="372" textLength="51.6">mysql&gt;</text>
+<text class="k130" style="animation-delay:-12.35s" x="37.2" y="372" textLength="559.0">claude   claude-opus-5-6        belum ada key (ANTHROPIC_API_KEY)</text>
+<text class="k1" style="animation-delay:-5.85s" x="37.2" y="372" textLength="619.2">custom   layanan lain berformat OpenAI, lewat "customUrl" di config.json</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="372" textLength="154.8">SELECT nama, harga</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="372" textLength="275.2">| Monitor 27 inci | 3200000.00 |</text>
+<text class="k11" style="animation-delay:-13.65s" x="20.0" y="391" textLength="51.6">nlp ~&gt;</text>
+<text class="k1" style="animation-delay:-13.1s" x="20.0" y="391" textLength="68.8">nlp ~&gt; :</text>
+<text class="k2" style="animation-delay:-13.05s" x="20.0" y="391" textLength="77.4">nlp ~&gt; :m</text>
+<text class="k2" style="animation-delay:-12.95s" x="20.0" y="391" textLength="86.0">nlp ~&gt; :mo</text>
+<text class="k1" style="animation-delay:-12.85s" x="20.0" y="391" textLength="94.6">nlp ~&gt; :mod</text>
+<text class="k9" style="animation-delay:-12.8s" x="20.0" y="391" textLength="103.2">nlp ~&gt; :mode</text>
+<text class="k130" style="animation-delay:-12.35s" x="37.2" y="391" textLength="619.2">custom   layanan lain berformat OpenAI, lewat "customUrl" di config.json</text>
+<text class="k1" style="animation-delay:-5.85s" x="37.2" y="391" textLength="404.2">ollama   model AI di komputer ini, lewat Ollama</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="391" textLength="94.6">FROM produk</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="391" textLength="275.2">| Kursi Kerja     | 2100000.00 |</text>
+<text class="k130" style="animation-delay:-12.35s" x="37.2" y="410" textLength="404.2">ollama   model AI di komputer ini, lewat Ollama</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="410" textLength="129.0">WHERE stok &lt; 20</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="410" textLength="275.2">+-----------------+------------+</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="429" textLength="679.4">Ganti dengan :mode NAMA atau :mode NAMA MODEL. Key yang belum ada akan ditanya.</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="429" textLength="163.4">ORDER BY harga DESC</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="429" textLength="206.4">3 rows in set (0.00 sec)</text>
+<text class="k130" style="animation-delay:-12.35s" x="20.0" y="448" textLength="679.4">Ganti dengan :mode NAMA atau :mode NAMA MODEL. Key yang belum ada akan ditanya.</text>
+<text class="k1" style="animation-delay:-5.85s" x="20.0" y="448" textLength="258.0">nlp ~&gt; only the name and price</text>
+<text class="k48" style="animation-delay:-5.8s" x="20.0" y="448" textLength="68.8">LIMIT 3;</text>
+<text class="k97" style="animation-delay:-12.35s" x="20.0" y="467" textLength="51.6">nlp ~&gt;</text>
+<text class="k1" style="animation-delay:-7.5s" x="20.0" y="467" textLength="68.8">nlp ~&gt; o</text>
+<text class="k1" style="animation-delay:-7.45s" x="20.0" y="467" textLength="77.4">nlp ~&gt; on</text>
+<text class="k2" style="animation-delay:-7.4s" x="20.0" y="467" textLength="94.6">nlp ~&gt; only</text>
+<text class="k1" style="animation-delay:-7.3s" x="20.0" y="467" textLength="111.8">nlp ~&gt; only t</text>
+<text class="k1" style="animation-delay:-7.25s" x="20.0" y="467" textLength="120.4">nlp ~&gt; only th</text>
+<text class="k1" style="animation-delay:-7.2s" x="20.0" y="467" textLength="129.0">nlp ~&gt; only the</text>
+<text class="k1" style="animation-delay:-7.15s" x="20.0" y="467" textLength="146.2">nlp ~&gt; only the n</text>
+<text class="k1" style="animation-delay:-7.1s" x="20.0" y="467" textLength="154.8">nlp ~&gt; only the na</text>
+<text class="k1" style="animation-delay:-7.05s" x="20.0" y="467" textLength="163.4">nlp ~&gt; only the nam</text>
+<text class="k2" style="animation-delay:-7s" x="20.0" y="467" textLength="172.0">nlp ~&gt; only the name</text>
+<text class="k1" style="animation-delay:-6.9s" x="20.0" y="467" textLength="189.2">nlp ~&gt; only the name a</text>
+<text class="k2" style="animation-delay:-6.85s" x="20.0" y="467" textLength="206.4">nlp ~&gt; only the name and</text>
+<text class="k1" style="animation-delay:-6.75s" x="20.0" y="467" textLength="223.6">nlp ~&gt; only the name and p</text>
+<text class="k1" style="animation-delay:-6.7s" x="20.0" y="467" textLength="232.2">nlp ~&gt; only the name and pr</text>
+<text class="k1" style="animation-delay:-6.65s" x="20.0" y="467" textLength="240.8">nlp ~&gt; only the name and pri</text>
+<text class="k15" style="animation-delay:-6.6s" x="20.0" y="467" textLength="258.0">nlp ~&gt; only the name and price</text>
+<text class="k1" style="animation-delay:-5.8s" x="20.0" y="467" textLength="51.6">mysql&gt;</text>
+<text class="k47" style="animation-delay:-5.75s" x="20.0" y="467" textLength="705.2">mysql&gt; SELECT nama, harga FROM produk WHERE stok &lt; 20 ORDER BY harga DESC LIMIT 3;</text>
+<text class="k68" style="animation-delay:-3.4s" x="20.0" y="467" textLength="51.6">mysql&gt;</text>
+<rect class="k48" x="80.2" y="17" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k22" style="animation-delay:-23.9s" x="80.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.8s" x="88.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.75s" x="97.4" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.7s" x="106.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.65s" x="123.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.6s" x="131.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.55s" x="140.4" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.5s" x="149.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.45s" x="157.6" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.4s" x="166.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.35s" x="183.4" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.3s" x="192.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.25s" x="200.6" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.2s" x="209.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.15s" x="217.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.1s" x="235.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22.05s" x="243.6" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-22s" x="252.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.95s" x="260.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.9s" x="269.4" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.85s" x="278.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.8s" x="295.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.75s" x="303.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.7s" x="312.4" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.65s" x="321.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.6s" x="329.6" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.55s" x="346.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.5s" x="355.4" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.45s" x="364.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.4s" x="372.6" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.35s" x="381.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.3s" x="389.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.25s" x="407.0" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.2s" x="415.6" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.15s" x="424.2" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-21.1s" x="432.8" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k15" style="animation-delay:-21.05s" x="441.4" y="55" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k6" style="animation-delay:-20.3s" x="20.0" y="74" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k68 s" style="animation-delay:-20s" x="639.2" y="169" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k59" style="animation-delay:-16.6s" x="80.2" y="359" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k11" style="animation-delay:-13.65s" x="80.2" y="378" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-13.1s" x="88.8" y="378" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k2" style="animation-delay:-13.05s" x="97.4" y="378" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k2" style="animation-delay:-12.95s" x="106.0" y="378" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-12.85s" x="114.6" y="378" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k9" style="animation-delay:-12.8s" x="123.2" y="378" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k97" style="animation-delay:-12.35s" x="80.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.5s" x="88.8" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.45s" x="97.4" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.4s" x="114.6" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.35s" x="123.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.3s" x="131.8" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.25s" x="140.4" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.2s" x="149.0" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.15s" x="166.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.1s" x="174.8" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7.05s" x="183.4" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-7s" x="192.0" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-6.95s" x="200.6" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-6.9s" x="209.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-6.85s" x="226.4" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-6.8s" x="235.0" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-6.75s" x="243.6" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-6.7s" x="252.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-6.65s" x="260.8" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k15" style="animation-delay:-6.6s" x="278.0" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-5.85s" x="20.0" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k1" style="animation-delay:-5.8s" x="80.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k47" style="animation-delay:-5.75s" x="725.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+<rect class="k68" style="animation-delay:-3.4s" x="80.2" y="454" width="8.6" height="17" fill="#E3A857"/>
+</g>
+<g class="b">
+<g class="k40"><text x="20" y="514" font-size="15.5" fill="#F1F4FC">Ini klien mysql biasa. Tampilannya tidak diubah.</text><text x="20" y="533" font-size="13" fill="#A9B6DA">This is the plain mysql client. Nothing about it changes.</text></g>
+<g class="k30" style="animation-delay:-24.3s"><rect x="20" y="502" width="72" height="30" rx="6" fill="#E3A857"/><text x="56" y="522" text-anchor="middle" font-size="14" font-weight="700" fill="#141C33">Ctrl+G</text><text x="108" y="514" font-size="15.5" fill="#F1F4FC">Asisten terbuka di baris itu juga</text><text x="108" y="533" font-size="13" fill="#A9B6DA">The assistant opens on that very line</text></g>
+<g class="k46" style="animation-delay:-22.8s"><text x="20" y="514" font-size="15.5" fill="#F1F4FC">Tulis permintaan dengan bahasa sehari-hari</text><text x="20" y="533" font-size="13" fill="#A9B6DA">Ask in everyday language</text></g>
+<g class="k74 s" style="animation-delay:-20.5s"><rect x="20" y="502" width="63" height="30" rx="6" fill="#E3A857"/><text x="52" y="522" text-anchor="middle" font-size="14" font-weight="700" fill="#141C33">Enter</text><text x="99" y="514" font-size="15.5" fill="#F1F4FC">SQL diketikkan untuk Anda, belum dijalankan</text><text x="99" y="533" font-size="13" fill="#A9B6DA">The SQL is typed for you. It has not run</text></g>
+<g class="k55" style="animation-delay:-16.8s"><rect x="20" y="502" width="63" height="30" rx="6" fill="#E3A857"/><text x="52" y="522" text-anchor="middle" font-size="14" font-weight="700" fill="#141C33">Enter</text><text x="99" y="514" font-size="15.5" fill="#F1F4FC">Anda sendiri yang menjalankannya</text><text x="99" y="533" font-size="13" fill="#A9B6DA">You are the one who runs it</text></g>
+<g class="k125" style="animation-delay:-14.05s"><rect x="20" y="502" width="72" height="30" rx="6" fill="#E3A857"/><text x="56" y="522" text-anchor="middle" font-size="14" font-weight="700" fill="#141C33">Ctrl+G</text><text x="108" y="514" font-size="15.5" fill="#F1F4FC">Ganti mode kapan saja: NLP, model AI, atau Ollama</text><text x="108" y="533" font-size="13" fill="#A9B6DA">Switch modes any time: NLP, an AI model, or Ollama</text></g>
+<g class="k35" style="animation-delay:-7.8s"><text x="20" y="514" font-size="15.5" fill="#F1F4FC">Lanjutkan yang tadi, boleh dalam bahasa Inggris</text><text x="20" y="533" font-size="13" fill="#A9B6DA">Go on from there, in English if you like</text></g>
+<g class="k49" style="animation-delay:-6.05s"><rect x="20" y="502" width="63" height="30" rx="6" fill="#E3A857"/><text x="52" y="522" text-anchor="middle" font-size="14" font-weight="700" fill="#141C33">Enter</text><text x="99" y="514" font-size="15.5" fill="#F1F4FC">SQL diketikkan lagi, belum dijalankan</text><text x="99" y="533" font-size="13" fill="#A9B6DA">Typed again, still not run</text></g>
+<g class="k72" style="animation-delay:-3.6s"><rect x="20" y="502" width="63" height="30" rx="6" fill="#E3A857"/><text x="52" y="522" text-anchor="middle" font-size="14" font-weight="700" fill="#141C33">Enter</text><text x="99" y="514" font-size="15.5" fill="#F1F4FC">Selesai, dan Anda tetap di klien mysql</text><text x="99" y="533" font-size="13" fill="#A9B6DA">Done, and you never left the mysql client</text></g>
+</g>
+</svg>
