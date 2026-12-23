@@ -147,14 +147,14 @@ Ollama models with names that end in `cloud` run on the servers of ollama.com. I
 
 ## `~>` what can it not do yet?
 
-- There is no Windows version yet, but its design is written down in [PromptSQL-Windows.md](PromptSQL-Windows.md).
+- There is no Windows version yet.
 - It was only tested on Debian 13 with the MySQL 8.4.13 client and server. A real MariaDB was never tried.
 - Real answers from OpenAI, Gemini, Claude and Ollama were never tested, because the tests use a fake server. The real addresses of the first three were contacted with a fake key, and their refusals were read correctly.
 - `nlp` mode has a fixed grammar and cannot read every sentence. Examples are `latest order of each customer`, `second highest salary` and `best selling products`.
 
 ## `~>` how well is it tested?
 
-This version passes 2,031 automated tests. Some of them run the real `mysql` client in a pseudo-terminal and read the server's log to make sure that no SQL ran before Enter was pressed.
+This version passes 2,032 automated tests. Some of them run the real `mysql` client in a pseudo-terminal and read the server's log to make sure that no SQL ran before Enter was pressed.
 
 `nlp` mode was measured three times with Indonesian and English sentences that were written before the engine saw them. Only the first try counts. After that, the sentences that failed were used to improve the engine.
 
@@ -173,7 +173,6 @@ For comparison, version 0.1 understood only 8 sentences of the first set. The de
 | [MySQLPromptAssistant-Linux](MySQLPromptAssistant-Linux) | source code, tests, scripts and documentation of the Linux version |
 | [ARCHITECTURE.md](MySQLPromptAssistant-Linux/docs/ARCHITECTURE.md) | the design, with the reasons and measurements behind it |
 | [TROUBLESHOOTING.md](MySQLPromptAssistant-Linux/docs/TROUBLESHOOTING.md) | what each message means and what to do about it |
-| [PromptSQL.md](PromptSQL.md), [PromptSQL-Windows.md](PromptSQL-Windows.md) | the specifications for building the Linux and Windows versions |
 
 ## `~>` may I use it?
 

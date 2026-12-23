@@ -11,14 +11,14 @@ Run on 23 December 2026 with `./scripts/test-linux.sh` and `./scripts/package-li
 
 ## Result
 
-`dotnet build -c Release`: 0 warnings, 0 errors. `dotnet test -c Release`: **2,031 passed, 0 failed, 0 skipped**.
+`dotnet build -c Release`: 0 warnings, 0 errors. `dotnet test -c Release`: **2,032 passed, 0 failed, 0 skipped**.
 
 | Suite | Tests | What it checks |
 |---|---|---|
 | Core | 1,814 | 1,536 sentences: 1,380 with the exact SQL, 156 that must be refused. 215 statements for the SQL guard: 83 accepted, 132 refused. 1,088 sentences with 272 names in one test. Random input: 20,000 requests and 200,000 pieces of SQL without a crash |
 | Ai | 67 | The three HTTP formats, errors, cancelling, redirects, keys. **The server is a fake one** |
 | Database | 31 | A private, real MySQL server accepts the SQL of every sentence, thousands of random requests, and every statement that the guard lets through. Some tests also check the rows of the result |
-| Terminal | 119 | 36 with the real `mysql` client, 5 with a stand-in client, 12 for the AI modes, 66 for the parts without a client |
+| Terminal | 120 | 37 with the real `mysql` client, 5 with a stand-in client, 12 for the AI modes, 66 for the parts without a client |
 
 Core, Ai, Database, and the terminal tests with the real client and the AI modes were also run on a system without any network except its own
 address. They passed, so neither the tests nor the `nlp` mode need the internet.
@@ -34,6 +34,7 @@ does see a real execution.
 - 4,000-character SQL arrives unchanged, and long SQL also on a narrow terminal.
 - Refused: text on the line, cursor keys, recalled history, `->`, inside a string, during a query, text typed ahead, at the password prompt.
   The line stays intact and usable, including on the bottom row.
+- Nothing typed after the assistant's password question is shown, not even in the instant when the question appears.
 - Escape leaves the line empty. Assistant commands never reach the server. `USE` in the client triggers the schema reminder.
 - Ctrl+C, Ctrl+D, Ctrl+L, Ctrl+Z with `fg`; `less` receives Ctrl+G itself.
 - `stty` modes are identical before and after: normal exit, SIGTERM, SIGHUP, SIGKILL of the application, of the helper, and of the client.
@@ -53,7 +54,7 @@ Five tests use a bash script with GNU readline and a `MariaDB [db]>` prompt. **T
 
 ### Also checked by hand
 
-- The terminal tests against the published single-file program: 53 of 53 passed.
+- The terminal tests against the published single-file program: 54 of 54 passed.
 - The source ZIP unpacked in an empty folder: restores, builds and passes all tests.
 - The published program with a made-up key at the real addresses of OpenAI, Gemini and Claude, over HTTPS: all three refused the key, and the
   assistant recognised each refusal. Nothing but the names in a test schema was sent.
@@ -106,6 +107,7 @@ Five words are still not read as names without quotes: `semua`, `all`, `any`, `a
 - Two names that read the same in one schema always need the full name.
 - The SQL guard checks that a statement from a model is a harmless `SELECT` on known tables. It cannot check whether it answers the question.
 - Valid but unusual SQL from a model can be refused, because the guard only accepts what it can read completely.
+- A password typed before its question appears is shown by the terminal, as with `mysql -p` itself. Wait for both questions.
 - Wide characters (CJK, emoji) can misplace the cursor in the assistant's own input line.
 - A pager that does not use the alternate screen (`less -X`, `more`) leaves the line "unknown" until Enter or Ctrl+C.
 - If the application and the helper are both killed with SIGKILL at once, the terminal stays in raw mode; `reset` fixes it.

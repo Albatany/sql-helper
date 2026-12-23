@@ -147,14 +147,14 @@ Model Ollama yang namanya berakhiran `cloud` berjalan di server ollama.com. Jika
 
 ## `~>` apa yang belum bisa?
 
-- Versi Windows belum ada, tetapi rancangannya sudah ditulis di [PromptSQL-Windows.md](PromptSQL-Windows.md).
+- Versi Windows belum ada.
 - Pengujian baru dilakukan di Debian 13 dengan klien dan server MySQL 8.4.13, sedangkan MariaDB yang asli belum pernah dicoba.
 - Jawaban sungguhan dari OpenAI, Gemini, Claude, dan Ollama belum pernah diuji, karena pengujian baru memakai server tiruan. Pada tiga layanan pertama, alamat aslinya sudah dihubungi dengan key palsu dan penolakannya terbaca dengan benar.
 - Mode `nlp` memakai tata bahasa yang tetap, sehingga sebagian kalimat belum dapat dibaca. Contohnya `pesanan terakhir tiap pelanggan`, `gaji tertinggi kedua`, dan `produk terlaris`.
 
 ## `~>` sudah diuji sejauh apa?
 
-Versi ini lolos 2.031 tes otomatis. Sebagian menjalankan klien `mysql` yang asli di dalam terminal semu, lalu membaca log server untuk memastikan SQL belum berjalan sebelum Enter ditekan.
+Versi ini lolos 2.032 tes otomatis. Sebagian menjalankan klien `mysql` yang asli di dalam terminal semu, lalu membaca log server untuk memastikan SQL belum berjalan sebelum Enter ditekan.
 
 Kemampuan mode `nlp` diukur tiga kali dengan kalimat Indonesia dan Inggris yang ditulis sebelum dicobakan ke mesinnya. Yang dicatat hanya percobaan pertama, kemudian kalimat yang gagal dipakai untuk memperbaiki mesin itu.
 
@@ -173,7 +173,6 @@ Sebagai pembanding, versi 0.1 hanya mengerti 8 kalimat dari set pertama. Semua k
 | [MySQLPromptAssistant-Linux](MySQLPromptAssistant-Linux) | kode sumber, tes, skrip, dan dokumentasi versi Linux |
 | [ARCHITECTURE.md](MySQLPromptAssistant-Linux/docs/ARCHITECTURE.md) | rancangan beserta alasan dan pengukuran di baliknya |
 | [TROUBLESHOOTING.md](MySQLPromptAssistant-Linux/docs/TROUBLESHOOTING.md) | arti setiap pesan dan cara mengatasinya |
-| [PromptSQL.md](PromptSQL.md), [PromptSQL-Windows.md](PromptSQL-Windows.md) | spesifikasi yang dipakai untuk membangun versi Linux dan Windows |
 
 ## `~>` boleh saya pakai?
 

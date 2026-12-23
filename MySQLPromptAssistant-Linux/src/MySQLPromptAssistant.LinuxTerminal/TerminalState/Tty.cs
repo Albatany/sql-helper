@@ -96,10 +96,10 @@ public sealed class Tty : IDisposable
     /// <summary>Reads a secret, echoing only asterisks. Null when the user cancels with Ctrl+C or Ctrl+D.</summary>
     public string? ReadSecret(string prompt)
     {
-        Write(prompt);
-        EnterRaw();
+        EnterRaw(); // before the question: the terminal must not echo what is typed once it can be seen
         try
         {
+            Write(prompt);
             var bytes = new List<byte>();
             while (true)
             {

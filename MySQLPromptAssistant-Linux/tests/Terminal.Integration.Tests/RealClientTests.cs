@@ -268,6 +268,30 @@ public sealed class RealClientTests(DisposableMySql server) : RealClient(server)
     }
 
     [Fact]
+    public void NothingTypedAtThePasswordQuestionIsShown()
+    {
+        RequireServer();
+        const string question = "membaca skema (Enter jika tidak ada): ";
+        for (int round = 0; round < 3; round++) // the moment is so short that one program alone may miss it
+        {
+            using var app = new AppSession(AppSession.App, Arguments);
+            var watch = Stopwatch.StartNew();
+            while (!app.CurrentLine.Contains("membaca skema") && watch.Elapsed.TotalSeconds < 10)
+            {
+                int shown = app.Output.Length;
+                app.Send("x\x7f"); // typed and erased without a pause, also while the question appears
+                while (app.Output.Length < shown + "x\b \b".Length && watch.Elapsed.TotalSeconds < 10)
+                    Thread.Yield(); // one at a time: the terminal would echo a flood late, after the question
+            }
+            app.Send(DisposableMySql.Password + Enter);
+            app.Expect("Skema perusahaan");
+            var typed = app.Output[(app.Output.IndexOf(question, StringComparison.Ordinal) + question.Length)..];
+            Assert.DoesNotContain("x", typed[..typed.IndexOf('\n')]);
+            Assert.DoesNotContain(DisposableMySql.Password, app.Output);
+        }
+    }
+
+    [Fact]
     public void AssistantCommandsStayInTheAssistant()
     {
         using var app = Launch();
