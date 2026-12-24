@@ -11,13 +11,15 @@ This is a recording of a real session with the `mysql` 8.4.13 client in `nlp` mo
 
 ## `~>` what is this?
 
-MySQL Prompt Assistant starts the `mysql` client that is already on your computer and waits for **Ctrl+G**. Until you press it, all you see is plain `mysql`, with the same colours, prompt and command history. One of the tests checks this by comparing the screen output, byte for byte, with the client started on its own. Numbers that differ every time, such as query times and connection ids, are left out.
+MySQL Prompt Assistant starts the `mysql` client that is already on your computer and waits for **Ctrl+G**. Until you press it, all you see is plain `mysql`, with the same colours, prompt and command history. One of the tests checks this by comparing the screen output, byte for byte, with the client started on its own. Numbers that differ every time, such as query times and connection ids, are left out. On Windows, the text, the colours and the position of the cursor are compared instead.
 
 Ctrl+G opens a line that starts with `nlp ~>` below the prompt. You write a request in English or Indonesian, and the assistant types one `SELECT` on the `mysql>` line **without pressing Enter**. You can still change that SQL, and it runs only when you press Enter.
 
 The assistant can only write `SELECT`, so it refuses a request like `delete products with no stock`.
 
 ## `~>` how do I install it?
+
+### Linux
 
 You need Debian 12 or later (x64) and the `mysql` client. The portable ZIP already contains .NET.
 
@@ -40,6 +42,29 @@ cd sql-helper/MySQLPromptAssistant-Linux
 
 This connects to `127.0.0.1`, port 3306. For another server, add `--db-host` and `--db-port`. The [installation guide](MySQLPromptAssistant-Linux/docs/INSTALL_LINUX.md) lists all requirements.
 
+### Windows
+
+You need Windows 11 (x64) and `mysql.exe`, which comes with MySQL Server. The portable ZIP already contains .NET, and administrator rights are not needed.
+
+Download `MySQLPromptAssistant-Windows-portable.zip` from the [Releases](https://github.com/Albatany/sql-helper/releases) page, then open PowerShell in the download folder:
+
+```powershell
+Expand-Archive MySQLPromptAssistant-Windows-portable.zip .
+cd mysql-prompt-assistant
+.\MySQLPromptAssistant.exe launch --db-user USER_NAME --db-name DATABASE_NAME
+```
+
+To build it from source, all you need is the .NET 10 SDK:
+
+```powershell
+git clone https://github.com/Albatany/sql-helper.git
+cd sql-helper\MySQLPromptAssistant-Windows
+.\scripts\build-windows.ps1
+.\artifacts\publish\MySQLPromptAssistant.exe launch --db-user USER_NAME --db-name DATABASE_NAME
+```
+
+The program has no digital signature, so Windows may show a warning. The [installation guide for Windows](MySQLPromptAssistant-Windows/docs/INSTALL_WINDOWS.md) tells you how to check the files and lists all requirements.
+
 ## `~>` how do I use it?
 
 1. Run `mysql-assistant launch` as shown above. You are asked for the database password twice: by the assistant, which reads the table structure, and then by `mysql` itself.
@@ -58,6 +83,13 @@ The next request can build on the last one. After `the 3 most expensive products
 | Esc | the `~>` line | the assistant closes |
 
 A double tap on Enter does not run the SQL. The key is ignored for 0.3 seconds after the SQL appears, or for 1 second if an AI model wrote it.
+
+### What is different on Windows
+
+- The program is called `MySQLPromptAssistant.exe`, and the assistant opens on a screen of its own. When it closes, the `mysql` screen is exactly as it was.
+- If a line that starts with `Note:` follows the SQL, the assistant waits for one more Enter before it types the SQL, so that you can read the note.
+- Esc throws away SQL that has not run.
+- The terminal of VS Code uses Ctrl+G itself, so press Ctrl+Alt+G there.
 
 ## `~>` all commands
 
@@ -81,7 +113,7 @@ You type every command on the `~>` line, so none of them ever reaches `mysql`.
 | `:help` | lists the commands |
 | `:quit-assistant` | closes the assistant, the same as Esc |
 
-You can choose the first mode at the start, for example with `--mode ollama`. If your terminal or `tmux` already uses Ctrl+G, pick another key with `--shortcut ctrl-t`. The [user guide](MySQLPromptAssistant-Linux/docs/USER_GUIDE.md) covers the other options and the configuration file.
+You can choose the first mode at the start, for example with `--mode ollama`. If your terminal or `tmux` already uses Ctrl+G, pick another key with `--shortcut ctrl-t`. The [user guide](MySQLPromptAssistant-Linux/docs/USER_GUIDE.md) covers the other options and the configuration file, and there is a [separate one for Windows](MySQLPromptAssistant-Windows/docs/USER_GUIDE.md).
 
 ## `~>` choose a mode
 
@@ -102,6 +134,8 @@ Set the variable below before you start the program. If it is empty, you are ask
 | `gemini` | `GEMINI_API_KEY` | `gemini-flash-latest` |
 | `claude` | `ANTHROPIC_API_KEY` | `claude-opus-5-6` |
 | `custom` | `MPA_API_KEY` | your choice |
+
+On Windows it is better to leave the variable empty and type the key when you are asked for it, because the report that Windows writes when a program crashes can contain the variables.
 
 The provider bills you for the use of its API. Every request carries the whole database structure, so a database with hundreds of tables costs more.
 
@@ -147,14 +181,15 @@ Ollama models with names that end in `cloud` run on the servers of ollama.com. I
 
 ## `~>` what can it not do yet?
 
-- There is no Windows version yet.
-- It was only tested on Debian 13 with the MySQL 8.4.13 client and server. A real MariaDB was never tried.
+- The Windows version was only tested on Windows 11 Pro 26H2 with the MySQL 8.0.46 client and server. The MariaDB client, which is also the one in XAMPP, was never tried, and neither were Windows 10 and the terminal of VS Code.
+- On Windows, the command history of `mysql` is empty each time the program starts.
+- The Linux version was only tested on Debian 13 with the MySQL 8.4.13 client and server. A real MariaDB was never tried.
 - Real answers from OpenAI, Gemini, Claude and Ollama were never tested, because the tests use a fake server. The real addresses of the first three were contacted with a fake key, and their refusals were read correctly.
 - `nlp` mode has a fixed grammar and cannot read every sentence. Examples are `latest order of each customer`, `second highest salary` and `best selling products`.
 
 ## `~>` how well is it tested?
 
-This version passes 2,032 automated tests. Some of them run the real `mysql` client in a pseudo-terminal and read the server's log to make sure that no SQL ran before Enter was pressed.
+The Linux version passes 2,032 automated tests, and the Windows version passes 2,295. About 1,900 of these are the same, because both use one language engine and one SQL check. Some of them run the real `mysql` client in a pseudo-terminal and read the server's log to make sure that no SQL ran before Enter was pressed.
 
 `nlp` mode was measured three times with Indonesian and English sentences that were written before the engine saw them. Only the first try counts. After that, the sentences that failed were used to improve the engine.
 
@@ -164,13 +199,14 @@ This version passes 2,032 automated tests. Some of them run the real `mysql` cli
 | second, 71 sentences | 52 | 14 | 5 |
 | third, 74 sentences | 61 | 13 | 0 |
 
-For comparison, version 0.1 understood only 8 sentences of the first set. The developer wrote all of these sentences, so results in real use can differ. Six sentences got the wrong meaning without a warning, so do read the SQL before you press Enter. The [test report](MySQLPromptAssistant-Linux/docs/TEST_REPORT.md) has the details.
+For comparison, version 0.1 understood only 8 sentences of the first set. The developer wrote all of these sentences, so results in real use can differ. Six sentences got the wrong meaning without a warning, so do read the SQL before you press Enter. The [test report](MySQLPromptAssistant-Linux/docs/TEST_REPORT.md) has the details, and there is [another one for Windows](MySQLPromptAssistant-Windows/docs/TEST_REPORT.md).
 
 ## `~>` what is in this repository?
 
 | File | Contents |
 |---|---|
 | [MySQLPromptAssistant-Linux](MySQLPromptAssistant-Linux) | source code, tests, scripts and documentation of the Linux version |
+| [MySQLPromptAssistant-Windows](MySQLPromptAssistant-Windows) | the terminal part for Windows, with its tests, scripts and documentation. It takes the language engine from the Linux folder |
 | [ARCHITECTURE.md](MySQLPromptAssistant-Linux/docs/ARCHITECTURE.md) | the design, with the reasons and measurements behind it |
 | [TROUBLESHOOTING.md](MySQLPromptAssistant-Linux/docs/TROUBLESHOOTING.md) | what each message means and what to do about it |
 

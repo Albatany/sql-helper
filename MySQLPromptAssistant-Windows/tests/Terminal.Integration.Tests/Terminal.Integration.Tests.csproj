@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>MySQLPromptAssistant.Terminal.Integration.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="../../src/MySQLPromptAssistant.WindowsCli/MySQLPromptAssistant.WindowsCli.csproj" />
+    <ProjectReference Include="../../src/MySQLPromptAssistant.WindowsTerminal/MySQLPromptAssistant.WindowsTerminal.csproj" />
+    <ProjectReference Include="../TestConsole/TestConsole.csproj" />
+    <Compile Include="../../../MySQLPromptAssistant-Linux/tests/Terminal.Integration.Tests/Screen.cs" Link="Screen.cs" />
+    <Compile Include="../../../MySQLPromptAssistant-Linux/tests/Shared/FakeAiServer.cs" LinkBase="Shared" />
+    <Compile Include="../Shared/DisposableMySql.cs" LinkBase="Shared" />
+    <None Include="../../../MySQLPromptAssistant-Linux/fixtures/schemas/perusahaan.sql" LinkBase="fixtures/schemas" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Recordings/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

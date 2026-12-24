@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using MySQLPromptAssistant.Cli.Configuration;
 using MySQLPromptAssistant.Core;
 using MySQLPromptAssistant.Database.Connection;
@@ -5,7 +6,7 @@ using MySQLPromptAssistant.PromptUi;
 
 namespace MySQLPromptAssistant.Cli.Commands;
 
-public sealed record LaunchOptions(ConnectionSettings Connection, string? Database, string? MysqlPath, byte Shortcut, string ShortcutName,
+public sealed partial record LaunchOptions(ConnectionSettings Connection, string? Database, string? MysqlPath, byte Shortcut, string ShortcutName,
     IReadOnlyList<string> PromptPatterns, IReadOnlyDictionary<string, string> Synonyms, string? Mode, AiOptions Ai, IReadOnlyList<string>? ClientArguments)
 {
     public static readonly Wording Usage = new("""
@@ -69,7 +70,7 @@ public sealed record LaunchOptions(ConnectionSettings Connection, string? Databa
             var (name, value) = args[i].IndexOf('=') is > 0 and var eq ? (args[i][..eq], args[i][(eq + 1)..]) : (args[i], null);
             if (name is not ("--mysql-path" or "--db-host" or "--db-port" or "--db-socket" or "--db-user" or "--db-name" or "--tls-mode" or "--tls-ca" or "--shortcut" or "--prompt-pattern" or "--mode"))
             {
-                throw name.Contains("password") || name.Contains("key") ? SecretOnCommandLine()
+                throw name.Contains("password") || name.Contains("key") || ClientPassword().IsMatch(args[i]) ? SecretOnCommandLine()
                     : new UsageException($"Opsi '{name}' tidak dikenal. Lihat mysql-assistant --help.", $"There is no option '{name}'. See mysql-assistant --help.");
             }
             value ??= i + 1 < args.Count && args[i + 1] != "--" ? args[++i] : throw new UsageException($"Nilai untuk {name} belum ditulis.", $"The value for {name} is missing.");
@@ -78,7 +79,7 @@ public sealed record LaunchOptions(ConnectionSettings Connection, string? Databa
             else
                 values[name] = value;
         }
-        if (client?.Any(a => a.StartsWith("--password", StringComparison.Ordinal) && a.Contains('=') || a.StartsWith("-p", StringComparison.Ordinal) && a.Length > 2) == true)
+        if (client?.Any(ClientPassword().IsMatch) == true)
             throw SecretOnCommandLine();
 
         string? Value(string name, string? fallback) => values.GetValueOrDefault(name, fallback!);
@@ -99,6 +100,14 @@ public sealed record LaunchOptions(ConnectionSettings Connection, string? Databa
             Value("--db-name", config.Database), Value("--mysql-path", config.MysqlPath), key, keyName, patterns,
             config.Synonyms ?? [], Value("--mode", config.Mode), new(config.Models ?? [], config.CustomUrl), client is { Count: > 0 } ? client : null);
     }
+
+    /// <summary>
+    /// The clients take off prefixes such as --loose-, and accept several short options in one word. -D, -e, -h, -P, -S, -u and -# take
+    /// the rest of the word as their value, so a p behind them is no password. MariaDB's client also accepts shortened long names, in
+    /// any letter case.
+    /// </summary>
+    [GeneratedRegex("^((?i:--((skip|disable|enable|maximum|loose|autoset)[-_])*pa(s[^=]*)?=)|-[^-DehPSu#]*p.)", RegexOptions.Singleline)]
+    private static partial Regex ClientPassword();
 
     private static UsageException SecretOnCommandLine() => new(
         "Kata sandi dan API key tidak boleh ditulis di baris perintah, karena terlihat oleh pengguna lain. Program akan memintanya sendiri.",

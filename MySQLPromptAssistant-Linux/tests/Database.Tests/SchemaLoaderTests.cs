@@ -15,7 +15,7 @@ public class SchemaLoaderTests(DisposableMySql server) : IClassFixture<Disposabl
     private ConnectionSettings Settings(string user = "uji")
     {
         Assert.SkipWhen(server.SkipReason is not null, server.SkipReason ?? "");
-        return new(User: user, Socket: server.Socket);
+        return server.Settings with { User = user };
     }
 
     [Fact]
@@ -89,7 +89,7 @@ public class SchemaLoaderTests(DisposableMySql server) : IClassFixture<Disposabl
     public void AllowedFunctionsAreBuiltIn()
     {
         Assert.SkipWhen(server.SkipReason is not null, server.SkipReason ?? "");
-        using var connection = new MySqlConnection($"Server={server.Socket};Protocol=Unix;User ID=root;Database=perusahaan");
+        using var connection = new MySqlConnection(server.RootConnection);
         connection.Open();
         bool IsUnknown(string function)
         {

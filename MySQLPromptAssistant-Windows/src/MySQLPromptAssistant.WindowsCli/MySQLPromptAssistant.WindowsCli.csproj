@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>MySQLPromptAssistant</AssemblyName>
+    <RootNamespace>MySQLPromptAssistant.WindowsCli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../MySQLPromptAssistant-Linux/src/MySQLPromptAssistant.Ai/MySQLPromptAssistant.Ai.csproj" />
+    <ProjectReference Include="../../../MySQLPromptAssistant-Linux/src/MySQLPromptAssistant.Core/MySQLPromptAssistant.Core.csproj" />
+    <ProjectReference Include="../../../MySQLPromptAssistant-Linux/src/MySQLPromptAssistant.Database/MySQLPromptAssistant.Database.csproj" />
+    <ProjectReference Include="../../../MySQLPromptAssistant-Linux/src/MySQLPromptAssistant.PromptUi/MySQLPromptAssistant.PromptUi.csproj" />
+    <ProjectReference Include="../MySQLPromptAssistant.WindowsTerminal/MySQLPromptAssistant.WindowsTerminal.csproj" />
+    <InternalsVisibleTo Include="Terminal.Integration.Tests" />
+  </ItemGroup>
+</Project>

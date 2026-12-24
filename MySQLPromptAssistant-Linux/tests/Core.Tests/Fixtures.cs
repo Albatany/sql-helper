@@ -35,7 +35,7 @@ public static partial class Fixtures
         return new(file.Name, [.. tables], [.. keys]);
     }
 
-    public static string Read(string path) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", path));
+    public static string Read(string path) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", path)).ReplaceLineEndings("\n"); // Git for Windows can check out CR LF
 
     public static AssistantSession Session(string schema)
     {

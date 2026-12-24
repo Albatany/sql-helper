@@ -1,0 +1,9 @@
+<Project>
+  <!-- The compiler settings and the version come from the folder that holds the shared projects, so both versions stay in step. -->
+  <Import Project="../MySQLPromptAssistant-Linux/Directory.Build.props" />
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>windows</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

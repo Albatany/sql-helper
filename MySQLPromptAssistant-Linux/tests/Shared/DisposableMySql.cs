@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using MySQLPromptAssistant.Database.Connection;
 
 namespace MySQLPromptAssistant.Tests.Shared;
 
@@ -16,6 +17,8 @@ public sealed class DisposableMySql : IDisposable
     public string? SkipReason { get; }
     public string Socket => Path.Combine(_dir.FullName, "s.sock");
     public static string? Client => Find("mysql");
+    public ConnectionSettings Settings => new(Socket: Socket);
+    public string RootConnection => $"Server={Socket};Protocol=Unix;User ID=root;Database=perusahaan";
 
     public DisposableMySql()
     {

@@ -144,7 +144,16 @@ public class TerminalUnitTests
 
     [Theory]
     [InlineData("--", "-prahasia")]
+    [InlineData("--", "-p\nrahasia")] // read from a file with an empty first line
+    [InlineData("--", "-tprahasia")] // short options can be written together
     [InlineData("--", "--password=rahasia")]
+    [InlineData("--", "--pass=rahasia")] // MariaDB's client accepts shortened names
+    [InlineData("--", "--PASSWORD=rahasia")] // and ignores the letter case
+    [InlineData("--", "--pa=rahasia")] // the client refuses this one, but prints it
+    [InlineData("--", "--password1=rahasia")]
+    [InlineData("--", "--loose-password=rahasia")] // the clients take off such prefixes
+    [InlineData("--", "--skip-disable_enable-maximum_autoset-password=rahasia")] // more than one, too
+    [InlineData("-prahasia")] // the "--" forgotten; the message must not repeat the password
     [InlineData("--db-password", "rahasia")]
     [InlineData("--api-key", "rahasia")]
     [InlineData("--openai-api-key=rahasia")]
@@ -160,6 +169,23 @@ public class TerminalUnitTests
         var e = Assert.Throws<UsageException>(() => Parse(args));
         Assert.DoesNotContain("rahasia", e.Wording.Id + e.Wording.En);
     }
+
+    [Theory]
+    [InlineData("-p")]
+    [InlineData("-vvvp")]
+    [InlineData("--password")]
+    [InlineData("--skip-password")] // says that there is none
+    [InlineData("--connect-expired-password=1")]
+    [InlineData("--port=3307")]
+    [InlineData("--pager=less")]
+    [InlineData("--login-path=kerja")]
+    [InlineData("-P3307")]
+    [InlineData("-uphp")]
+    [InlineData("-hprod")]
+    [InlineData("-Dpenjualan")]
+    [InlineData("-S/tmp/mysql.sock")]
+    [InlineData("-eselect * from produk")]
+    public void ArgumentsThatOnlyLookLikeAPasswordPass(string argument) => Assert.Equal([argument], Parse("--", argument).BuildClientArguments());
 
     [Fact]
     public void ConfigurationSuppliesDefaultsAndRefusesPasswords()

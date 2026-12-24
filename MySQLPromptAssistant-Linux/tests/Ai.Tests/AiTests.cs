@@ -168,6 +168,28 @@ public sealed class AiTests : IDisposable
         Assert.Matches("Ollama (belum terpasang|tidak berjalan)", ollama.Id);
     }
 
+    [Theory]
+    [InlineData("ollama", "Ollama tidak berjalan")]
+    [InlineData("ollama.exe", "Ollama tidak berjalan")] // Windows
+    [InlineData("lain", "Ollama belum terpasang")]
+    public async Task AnInstalledOllamaIsFoundInPath(string file, string message)
+    {
+        _server.Dispose();
+        var path = Environment.GetEnvironmentVariable("PATH");
+        var folder = Directory.CreateTempSubdirectory("mpa-path-");
+        try
+        {
+            File.WriteAllText(Path.Combine(folder.FullName, file), "");
+            Environment.SetEnvironmentVariable("PATH", folder.FullName);
+            Assert.StartsWith(message, (await Assert.ThrowsAsync<AiException>(() => Ask(Local()))).Wording.Id);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("PATH", path);
+            folder.Delete(recursive: true);
+        }
+    }
+
     [Fact]
     public async Task AMissingLocalModelIsExplained()
     {

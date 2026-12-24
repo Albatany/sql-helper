@@ -153,7 +153,7 @@ public sealed class AiClient
         var host = Service.Address.Authority;
         if (Service.Format == WireFormat.Ollama && error == HttpRequestError.ConnectionError)
         {
-            bool installed = !Service.Address.IsLoopback || (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator).Any(d => File.Exists(Path.Combine(d, "ollama")));
+            bool installed = !Service.Address.IsLoopback || (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator).Any(d => new[] { "ollama", "ollama.exe" }.Any(f => File.Exists(Path.Combine(d, f))));
             return installed
                 ? new($"Ollama tidak berjalan di {host}. Jalankan di terminal lain: ollama serve", $"Ollama is not running at {host}. Start it in another terminal: ollama serve")
                 : new($"Ollama belum terpasang. Pasang dari https://ollama.com/download, lalu jalankan: ollama pull {AiService.SuggestedLocalModel}",

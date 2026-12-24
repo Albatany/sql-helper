@@ -36,7 +36,7 @@ public class SqlGuardTests
         HAVING n > 1
         ORDER BY n DESC
         LIMIT 5;
-        """, SqlGuard.Check("select c.city, count(*) as n from customers c join orders o on o.customer_id = c.id where o.total > (select avg(total) from orders) group by c.city having n > 1 order by n desc limit 5",
+        """.ReplaceLineEndings("\n"), SqlGuard.Check("select c.city, count(*) as n from customers c join orders o on o.customer_id = c.id where o.total > (select avg(total) from orders) group by c.city having n > 1 order by n desc limit 5",
         Fixtures.Schema("shop")).Multiline);
 
     /// <summary>The checker must not be stricter than our own generator, whose SQL a server has accepted.</summary>
